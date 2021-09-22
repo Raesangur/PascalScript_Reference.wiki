@@ -4,6 +4,6 @@ Programming language strongly inspired from C++, with features from other langua
 
 ## Keywords
 ## Structures
-### For Statements
-### Switch Statements
+### [`for` statement](https://github.com/Raesangur/PascalScript_Ideas/wiki/for-statement)
+### [`switch` statement](https://github.com/Raesangur/PascalScript_Ideas/wiki/switch-statement)
 ## Standard PascalScript Library
