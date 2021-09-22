@@ -23,7 +23,7 @@ int addition(int... manyParameters)
 ```
 ```c
 #template<type T>
-#valid if (memberof<T>(operator+(T)) == true &&
+#valid_if (memberof<T>(operator+(T)) == true &&
            std::returns(T.operator+(T)).type == T)
 T addition(T a, T b)
 {
