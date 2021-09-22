@@ -2,7 +2,7 @@ Programming language strongly inspired from C++, with features from other langua
 
 # Reference
 
-## Keywords
+## [Keywords](https://github.com/Raesangur/PascalScript_Ideas/wiki/keywords)
 ## Structures
 ### [`for` statement](https://github.com/Raesangur/PascalScript_Ideas/wiki/for-statement)
 ### [`switch` statement](https://github.com/Raesangur/PascalScript_Ideas/wiki/switch-statement)
