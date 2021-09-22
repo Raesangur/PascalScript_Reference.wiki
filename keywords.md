@@ -1,0 +1,89 @@
+- [`switch`](https://github.com/Raesangur/PascalScript_Ideas/wiki/switch-statement)
+    - `case`
+        - `case(default)`
+        - [`case(error)`](https://github.com/Raesangur/PascalScript_Ideas/wiki/switch-statement#caseerror)
+    - [`likely`, `unlikely`](https://github.com/Raesangur/PascalScript_Ideas/wiki/switch-statement#likely-unlikely)
+    - [`continue`](https://github.com/Raesangur/PascalScript_Ideas/wiki/switch-statement#fallthrough)
+- [`for`](https://github.com/Raesangur/PascalScript_Ideas/wiki/for-statement)
+    - [`do...for`](https://github.com/Raesangur/PascalScript_Ideas/wiki/for-statement#dofor-loop)
+    - [`in`](https://github.com/Raesangur/PascalScript_Ideas/wiki/for-statement#range-based-loop)
+- metadata & reflections
+    - `typeof`
+    - `sizeof`
+    - `alignof`
+    - `nameof`
+    - `accessof`
+    - `scopeof`
+    - `instanceof`
+    - `memberof<>`
+- types
+    - casts
+        - `cast<>`
+        - `force_cast<>`
+        - `dyn_cast<>`
+    - `inherits`
+    - fundamental types
+        - `uint`, `int`
+        - `uint8`, `uint16`, `uint32`, `uint64`, `int8`, `int16`, `int32`, `int64`
+        - `ulong`, `long`
+        - `ufloat`, `float`
+        - `ufloat16`, `ufloat32`, `ufloat64`, `float16`, `float32`, `float64`
+        - `bool`
+        - `void`
+        - `char`, `char8`, `char16`, `char32`
+        - `byte`, `bit`
+- operators
+    - assignment operators
+        - `operator=`
+        - `operator+=`
+        - `operator-=`
+        - `operator*=`
+        - `operator/=`
+        - `operator%=`
+        - `operator&=`
+        - `operator|=`
+        - `operator^=`
+        - `operator<<=`
+        - `operator>>=`
+    - arithmetic operators
+        - `operator+`
+        - `operator++`
+        - `++operator`
+        - `operator-`
+        - `operator--`
+        - `--operator`
+        - `operator*`
+        - `operator**`
+        - `operator/`
+        - `operator%`
+        - `~operator`
+        - `operator&` 
+        - `operator|`
+        - `operator^`
+        - `operator<<`
+        - `operator>>`
+    - logical & comparison operators
+        - `!operator`
+        - `operator&&`
+        - `operator||`
+        - `operator==`
+        - `operator===`
+        - `operator!=`
+        - `operator!==`
+        - `operator>`
+        - `operator>=`
+        - `operator<`
+        - `operator<=`
+        - `operator<=>`
+    - member access & others
+        - `operator[]`
+        - `*operator`
+        - `&operator`
+        - `&&operator`
+        - `operator.`
+        - `operator->`
+        - `operator::`
+        - `operator,`
+        - `operator?:`
+- misc
+    - `using`
