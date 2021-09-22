@@ -111,7 +111,7 @@ A special flavor of the `for` loop is the `do...for` loop, in which the conditio
     
 <br>
 
-### range-based loop
+## range-based loop
 `for` statements can also be used to loop over an iterating range of values, such as an array, a string literal or any standard library containers.
 The keyword `in` is used to denote the *ranged_for_declaration* from the *ranged_for_expression*.
 These ranged-based `for` loops need the iterating object to have the `begin()` and `end()` methods defined, that both return an object able to iterate with the `++operator` or `operator++` and compare with the `operator==`.
