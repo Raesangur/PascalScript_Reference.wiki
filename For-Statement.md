@@ -1,5 +1,4 @@
-## For loops
-### Syntax
+## Syntax
 <details open>
     <summary> Detailed Syntax </summary>
 
@@ -107,7 +106,7 @@ All output:
     
 <br>
 
-### do...for loop
+## do...for loop
 A special flavor of the `for` loop is the `do...for` loop, in which the condition is evaluated at the end of the *for_block*.
     
 <br>
@@ -140,7 +139,7 @@ for(int[]&& __expression = [0 ... 9],
 
 <br>
 
-### `for.index` variable
+## `for.index` variable
 The `for.index` variable is an easy way to keep track of the loop index during ranged-based `for` loops (or any non-index-based `for` loops). 
 This variable is normally uninitialized, but if used, will keep track of the current loop index.
 For range-based `for` loops, the `for.index` variable will be calculated from the begin position and the loop iterator (see example (1)).
