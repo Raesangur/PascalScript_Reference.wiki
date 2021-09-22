@@ -2,11 +2,14 @@
     - `case`
         - `case(default)`
         - [`case(error)`](https://github.com/Raesangur/PascalScript_Ideas/wiki/switch-statement#caseerror)
-    - [`likely`, `unlikely`](https://github.com/Raesangur/PascalScript_Ideas/wiki/switch-statement#likely-unlikely)
+    - [`#likely`, `#unlikely`](https://github.com/Raesangur/PascalScript_Ideas/wiki/switch-statement#likely-unlikely)
     - [`continue`](https://github.com/Raesangur/PascalScript_Ideas/wiki/switch-statement#fallthrough)
 - [`for`](https://github.com/Raesangur/PascalScript_Ideas/wiki/for-statement)
     - [`do...for`](https://github.com/Raesangur/PascalScript_Ideas/wiki/for-statement#dofor-loop)
     - [`in`](https://github.com/Raesangur/PascalScript_Ideas/wiki/for-statement#range-based-loop)
+- templates
+    - `#template`
+    - `#valid_if`
 - metadata & reflections
     - `typeof`
     - `sizeof`
@@ -17,6 +20,7 @@
     - `instanceof`
     - `memberof<>`
 - types
+    - `type`
     - casts
         - `cast<>`
         - `force_cast<>`
@@ -85,5 +89,6 @@
         - `operator::`
         - `operator,`
         - `operator?:`
+        - `operator...`
 - misc
     - `using`
