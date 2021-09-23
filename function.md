@@ -100,14 +100,14 @@ Functions are named objects that regroup a series of statements in a callable pa
 <br>
 
 ### Examples
-#### Example 1
+<b><a name="example-1"> Example 1 </a></b>
 ```c
 int addition(int a, int b)
 {
     return(a + b);
 };
 ```
-#### Example 2
+<b><a name="example-2"> Example 2 </a></b>
 ```c
 #overload    // warns if this function is not overriding another function with the same name
 int addition(int... manyParameters)
@@ -123,7 +123,7 @@ int addition(int... manyParameters)
     return(sum);
 };
 ```
-#### Example 3
+<b><a name="example-3"> Example 3 </a></b>
 ```c
 #template<type T>
 #valid_if(memberof<T>(operator+(T)) == true &&
@@ -131,7 +131,7 @@ int addition(int... manyParameters)
 T addition(T a, T b)
     return(a + b);
 ```
-#### Example 4
+<b><a name="example-4"> Example 4 </a></b>
 ```c
 int, int division_with_remainder(int numerator, int denominator)
 {
@@ -143,7 +143,7 @@ int, int division_with_remainder(int numerator, int denominator)
     return(result, remainder);
 };
 ```
-#### Example 5
+<b><a name="example-5"> Example 5 </a></b>
 ```c
 // discardable attribute allows the return value to be discarded without warnings.
 // unused attribute allows the unusedValue variable to be unused without warnings.
@@ -154,12 +154,33 @@ int, int division_with_remainder(int numerator, int denominator)
     return(value.length());
 };
 ```
-#### Example 6
+<b><a name="example-6"> Example 6 </a></b>
 ```c
 #weak           // The #weak attribute allows this function's behavior to be replaced at compile-time by another function with the same signature.
 print_message() // A function taking no arguments and returning nothing has a signature consisting of a single name and empty parentheses.
 {
     std::println("Good morning");
+};
+```
+<b><a name="example-7"> Example 7 </a></b>
+```c
+#template<type IntegerType>
+#valid_if(std::is_integer(IntegerType))
+outer_function(IntegerType valueA = IntegerType.max, IntegerType valueB)
+{
+    // Embedded function
+    #template<type AnotherIntegerType>
+    #valid_if(AnotherIntegerType == IntegerType)
+    AnotherIntegerType inner_function(AnotherIntegerType valueA = 0, IntegerType valueB = 0)  // inner_function valueA and valueB shadow outer_function's variables
+    {
+        return(valueA + valueB);
+    };
+
+
+    IntegerType myVal1 = inner_function<IntegerType>(valueB: valueA)    // No need to specify inner function's valueA as it has a default value
+    IntegerType myVal2 = inner_function<IntegerType>(myVal1, valueB)    // Regular C++-like function call
+    IntegerType myVal3 = inner_function<IntegerType>();                 // Using inner function's default parameters
+    /* IntegerType myVal4 = inner_function<IntegerType>(valueB: myVal1, valueA: myVal2); */ // ERROR: name-specified parameters must be in order.
 };
 ```
 
@@ -168,4 +189,5 @@ print_message() // A function taking no arguments and returning nothing has a si
 ## TODO: Attributes
 ## TODO: Function Overloading
 ## TODO: Default parameter initializers
+## TODO: Name-specified parameters
 ## TODO: Variadic functions
