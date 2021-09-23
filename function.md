@@ -1,13 +1,61 @@
 Functions are named objects that regroup a series of statements in a callable package.
+## Syntax
+<details open>
+    <summary> Detailed Syntax </summary>
+
+- function_statement:
+    > <sup><sub>(optional)</sub></sup> *fnct_attributes* <br>
+    > <sup><sub>(optional)</sub></sup> *fnct_template_decl* <br>
+    > *fnct_return_decl* *fnct_name* (<sup><sub>(optional)</sub></sup> *parameter_list*) <br>
+    > *fnct_body_block*
+
+- fnct_attributes:
+    - See [Function Attributes](#attributes)
+    - Any of:
+        - `#discardable`
+        - `#throws`
+        - `#weak`
+        - `#default`
+        - `#delete`
+        - `#override`
+        - `#virtual`
+        - `#inline`
+        - `#interrupt`
+        - Any other general [attribute](https://github.com/Raesangur/PascalScript_Ideas/wiki/attribute)
+
+<br>
+
+- fnct_template_decl:
+    - See [Templates](https://github.com/Raesangur/PascalScript_Ideas/wiki/templates)
+    > #template<*template_parameter_list*> <br>
+    > <sup><sub>(optional)</sub></sup> #valid_if(*template_constraint*)
+
+<br>
+
+- fnct_return_decl:
+    - One or more comma-separated return types declarators. If no return type is 
+- fnct_name:
+- parameter_list:
+- fnct_body_block:
+- template_parameter_list:
+- template_constraint:
+
+<br>
+
+</details>
+<br>
 
 ### Examples
+#### Example 1
 ```c
 int addition(int a, int b)
 {
     return(a + b);
 };
 ```
+#### Example 2
 ```c
+#override    // warns if this function is not overriding another function with the same name
 int addition(int... manyParameters)
 {
     std::println(manyParameters.count);
@@ -21,14 +69,13 @@ int addition(int... manyParameters)
     return(sum);
 };
 ```
+#### Example 3
 ```c
 #template<type T>
-#valid_if (memberof<T>(operator+(T)) == true &&
+#valid_if(memberof<T>(operator+(T)) == true &&
            std::returns(T.operator+(T)).type == T)
 T addition(T a, T b)
-{
-    return (a + b);
-}
+    return(a + b);
 ```
 ```c
 int, int division_with_remainder(int numerator, int denominator)
@@ -41,14 +88,26 @@ int, int division_with_remainder(int numerator, int denominator)
     return(result, remainder);
 };
 ```
+#### Example 4
 ```c
 // discardable attribute allows the return value to be discarded without warnings.
 // unused attribute allows the unusedValue variable to be unused without warnings.
-#discardable
-int print_int(int valueToPrint, #unused int unusedValue)
+#discardable int print_int(int valueToPrint, #unused int unusedValue)
 {
     std::string value = valueToPrint.to_string();
     std::println(value);
     return(value.length());
 };
 ```
+#### Example 5
+```c
+#weak           // The #weak attribute allows this function's behavior to be replaced at compile-time by another function with the same signature.
+print_message() // A function taking no arguments and returning nothing has a signature consisting of a single name and empty parentheses.
+{
+    std::println("Good morning");
+};
+```
+
+<br>
+
+## Attributes
