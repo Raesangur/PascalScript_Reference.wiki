@@ -41,3 +41,14 @@ int, int division_with_remainder(int numerator, int denominator)
     return(result, remainder);
 };
 ```
+```c
+// discardable attribute allows the return value to be discarded without warnings.
+// unused attribute allows the unusedValue variable to be unused without warnings.
+#discardable
+int print_int(int valueToPrint, #unused int unusedValue)
+{
+    std::string value = valueToPrint.to_string();
+    std::println(value);
+    return(value.length());
+};
+```
