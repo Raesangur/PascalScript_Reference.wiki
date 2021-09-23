@@ -3,7 +3,7 @@ Functions are named objects that regroup a series of statements in a callable pa
 <details open>
     <summary> Detailed Syntax </summary>
 
-- ########### function_statement:
+- #### function_statement:
     > <sup><sub>(optional)</sub></sup> [*fnct_attributes*](#fnct_attributes) <br>
     > <sup><sub>(optional)</sub></sup> [*fnct_template_decl*](#fnct_template_decl) <br>
     > <sup><sub>(optional)</sub></sup> [*fnct_return_decl*](#fnct_return_decl) [*fnct_name*](#fnct_name) (<sup><sub>(optional)</sub></sup> [*parameter_list*](#parameter_list)) <br>
