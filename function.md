@@ -86,7 +86,11 @@ Functions are named objects that regroup a series of statements in a callable pa
 
 - #### template_parameter_initializer:
     - A default value or type to be assigned to [*template_parameter_name*](#template_parameter_name) if none is provided.
-    - If the associated [*template_parameter_name*](#template_parameter_name) is a value-specific template, needs to be of the same type as [*template_parameter_name*](#template_parameter_name)
+    - If the associated [*template_parameter_name*](#template_parameter_name) is a type-specific template, needs to be a type.
+    ```c
+    std::is_type(template_parameter_initializer) == true
+    ```
+    - If the associated [*template_parameter_name*](#template_parameter_name) is a value-specific template, needs to be of the same type as [*template_parameter_name*](#template_parameter_name).
     ```c
     typeof(template_parameter_name) == typeof(template_parameter_initializer)
     ```
