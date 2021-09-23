@@ -5,9 +5,9 @@ Functions are named objects that regroup a series of statements in a callable pa
 
 - #### function_statement:
     > <sup><sub>(optional)</sub></sup> [*fnct_attributes*](#fnct_attributes) <br>
-    > <sup><sub>(optional)</sub></sup> *fnct_template_decl* <br>
-    > <sup><sub>(optional)</sub></sup> *fnct_return_decl* *fnct_name* (<sup><sub>(optional)</sub></sup> *parameter_list*) <br>
-    > *fnct_body_block*
+    > <sup><sub>(optional)</sub></sup> [*fnct_template_decl*](#fnct_template_decl) <br>
+    > <sup><sub>(optional)</sub></sup> [*fnct_return_decl*](#fnct_return_decl) [*fnct_name*](#fnct_name) (<sup><sub>(optional)</sub></sup> [*parameter_list*](#parameter_list)) <br>
+    > [*fnct_body_block*](fnct_body_block)
 
 - #### fnct_attributes:
     - See [Function Attributes](#attributes).
@@ -26,8 +26,8 @@ Functions are named objects that regroup a series of statements in a callable pa
 
 - #### fnct_template_decl:
     - See [Templates](https://github.com/Raesangur/PascalScript_Ideas/wiki/templates).
-    > `#template`<*template_parameter_list*> <br>
-    > <sup><sub>(optional)</sub></sup> `#valid_if`(*template_constraint* <sup><sub>(optional)</sub></sup>, *template_constraint_message*)
+    > `#template`<[*template_parameter_list*](#template_parameter_list)> <br>
+    > <sup><sub>(optional)</sub></sup> `#valid_if`([*template_constraint*](#template_constraint) <sup><sub>(optional)</sub></sup>, [*template_constraint_message*](#template_constraint_message))
 
 
 - #### fnct_return_decl:
@@ -41,7 +41,7 @@ Functions are named objects that regroup a series of statements in a callable pa
 - #### parameter_list:
     - Zero or more comma-separated list of named function parameter declarators. If the function does not take parameters, this field can be empty.
     - Each function parameter can take the following syntax:
-        > <sup><sub>(0 ... n)</sub></sup> *fnct_parameter_attribute* type *fnct_parameter_name* <sup><sub>(optional)</sub></sup> = *fnct_parameter_initializer* 
+        > <sup><sub>(0 ... n)</sub></sup> [*fnct_parameter_attribute*](#fnct_parameter_attribute) type [*fnct_parameter_name*](#fnct_parameter_name) <sup><sub>(optional)</sub></sup> = [*fnct_parameter_initializer*](#fnct_parameter_initializer)
 
 
 - #### fnct_body_block:
@@ -56,16 +56,16 @@ Functions are named objects that regroup a series of statements in a callable pa
 - #### template_parameter_list:
     - One or more comma-separated list of named template parameter declarators.
     - Each template parameter can take one of the two following syntax, as either a type-specific template parameter or value-specific template parameter:
-        > `type` *template_parameter_name* <sup><sub>(optional)</sub></sup> = *template_parameter_initializer*
+        > `type` [*template_parameter_name*](#template_parameter_name) <sup><sub>(optional)</sub></sup> = [*template_parameter_initializer*](#template_parameter_initializer)
         - OR
-        > type *template_parameter_name* <sup><sub>(optional)</sub></sup> = *template_parameter_initializer*
+        > type [*template_parameter_name*](#template_parameter_name) <sup><sub>(optional)</sub></sup> = [*template_parameter_initializer*](#template_parameter_initializer)
 
 - #### template_constraint:
     - A compile-time boolean expression, using the values and/or types from the template parameter lists. 
-    - If the boolean expression resolves to `false`, an error is produced and the *template_constraint_message* is displayed if provided.
+    - If the boolean expression resolves to `false`, an error is produced and the [*template_constraint_message*](#template_constraint_message) is displayed if provided.
 
 - #### template_constraint_message:
-    - A compile-time string literal to be displayed to the programmer if the *template_constraint* expression was to resolve to `false`.
+    - A compile-time string literal to be displayed to the programmer if the [*template_constraint*](#template_constraint) expression was to resolve to `false`.
 
 - #### fnct_parameter_attribute:
     - Any variable [attribute](https://github.com/Raesangur/PascalScript_Ideas/wiki/attribute).
@@ -74,7 +74,7 @@ Functions are named objects that regroup a series of statements in a callable pa
     - Variable name declarator.
 
 - #### fnct_parameter_initializer:
-    - A default value to be assigned to *fnct_parameter_name* if none is provided.
+    - A default value to be assigned to [*fnct_parameter_name*](#fnct_parameter_name) if none is provided.
     - Valid if the value is of the same type as the parameter
     ```c
     typeof(fnct_parameter_name) == typeof(fnct_parameter_initializer)
@@ -84,8 +84,8 @@ Functions are named objects that regroup a series of statements in a callable pa
     - Variable name declarator
 
 - #### template_parameter_initializer:
-    - A default value or type to be assigned to *template_parameter_name* if none is provided.
-    - If the associated *template_parameter_name* is a value-specific template, needs to be of the same type as *value_parameter_name*
+    - A default value or type to be assigned to [*template_parameter_name*](#template_parameter_name) if none is provided.
+    - If the associated [*template_parameter_name*](#template_parameter_name) is a value-specific template, needs to be of the same type as [*template_parameter_name*](#template_parameter_name)
     ```c
     typeof(template_parameter_name) == typeof(template_parameter_initializer)
     ```
