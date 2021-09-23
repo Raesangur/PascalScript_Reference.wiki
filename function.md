@@ -9,7 +9,7 @@ Functions are named objects that regroup a series of statements in a callable pa
     > <sup><sub>(optional)</sub></sup> [*fnct_return_decl*](#fnct_return_decl) [*fnct_name*](#fnct_name) (<sup><sub>(optional)</sub></sup> [*parameter_list*](#parameter_list)) <br>
     > [*fnct_body_block*](#fnct_body_block)
 
-- #### fnct_attributes:
+- <a name="fnct_attributes"> fnct_attributes: </a>
     - See [Function Attributes](#attributes).
     - Any of:
         - `#discardable`
