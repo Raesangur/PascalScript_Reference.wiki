@@ -1,4 +1,3 @@
-# PascalScript Reference:
 ## [Home](https://github.com/Raesangur/PascalScript_Reference/wiki)
 ## [Keywords](https://github.com/Raesangur/PascalScript_Ideas/wiki/keywords)
 ## Structures
