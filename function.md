@@ -3,13 +3,13 @@ Functions are named objects that regroup a series of statements in a callable pa
 <details open>
     <summary> Detailed Syntax </summary>
 
-- function_statement:
+- #### function_statement:
     > <sup><sub>(optional)</sub></sup> *fnct_attributes* <br>
     > <sup><sub>(optional)</sub></sup> *fnct_template_decl* <br>
-    > *fnct_return_decl* *fnct_name* (<sup><sub>(optional)</sub></sup> *parameter_list*) <br>
+    > <sup><sub>(optional)</sub></sup> *fnct_return_decl* *fnct_name* (<sup><sub>(optional)</sub></sup> *parameter_list*) <br>
     > *fnct_body_block*
 
-- fnct_attributes:
+- #### fnct_attributes:
     - See [Function Attributes](#attributes)
     - Any of:
         - `#discardable`
@@ -17,30 +17,47 @@ Functions are named objects that regroup a series of statements in a callable pa
         - `#weak`
         - `#default`
         - `#delete`
+        - `#overload`
         - `#override`
         - `#virtual`
         - `#inline`
         - `#interrupt`
         - Any other general [attribute](https://github.com/Raesangur/PascalScript_Ideas/wiki/attribute)
 
-<br>
-
-- fnct_template_decl:
+- #### fnct_template_decl:
     - See [Templates](https://github.com/Raesangur/PascalScript_Ideas/wiki/templates)
-    > #template<*template_parameter_list*> <br>
-    > <sup><sub>(optional)</sub></sup> #valid_if(*template_constraint*)
+    > `#template`<*template_parameter_list*> <br>
+    > <sup><sub>(optional)</sub></sup> `#valid_if`(*template_constraint*)
 
-<br>
 
-- fnct_return_decl:
-    - One or more comma-separated return types declarators. If no return type is 
-- fnct_name:
-- parameter_list:
-- fnct_body_block:
-- template_parameter_list:
-- template_constraint:
+- #### fnct_return_decl:
+    - Zero or more comma-separated return types declarators. If the function does not return a value, this field can be empty.
+    > <sup><sub>(0 ... n)</sub></sup> type, (last `,` omitted)
 
-<br>
+- #### fnct_name:
+    - Function name declarator. If another function with the same name, [overload](#function-overloading) rules applies.
+
+
+- #### parameter_list:
+    - Zero or more comma-separated list of named function parameter declarators. If the function does not take parameters, this field can be empty.
+    - Each function parameter can take the following syntax:
+        > <sup><sub>(0 ... n)</sub></sup> *fnct_parameter_attribute* type *fnct_parameter_name* <sup><sub>(optional)</sub></sup> = *fnct_parameter_initializer* 
+
+
+- #### fnct_body_block:
+    - Block of several instructions to be executed on function call.
+    ```c
+    {
+        // Statements...
+    };
+    ```
+
+
+- #### template_parameter_list:
+- #### template_constraint:
+- #### fnct_parameter_attribute:
+- #### fnct_parameter_name:
+- #### fnct_parameter_initializer:
 
 </details>
 <br>
@@ -55,7 +72,7 @@ int addition(int a, int b)
 ```
 #### Example 2
 ```c
-#override    // warns if this function is not overriding another function with the same name
+#overload    // warns if this function is not overriding another function with the same name
 int addition(int... manyParameters)
 {
     std::println(manyParameters.count);
