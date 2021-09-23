@@ -114,6 +114,7 @@ int addition(int... manyParameters)
 {
     std::println(manyParameters.count);
     std::println("Starts with: " + manyParameters[0]);
+    std::println("Ends with: " + manyParameters[-1]);
 
     int sum = 0;
     for(int val in manyParameters)
@@ -125,11 +126,11 @@ int addition(int... manyParameters)
 ```
 <b><a name="example-3"> Example 3 </a></b>
 ```c
-#template<type T>
+#template<type T, T c = 0>
 #valid_if(memberof<T>(operator+(T)) == true &&
-           std::returns(T.operator+(T)).type == T)
+           std::returns(T.operator+(T)).type == T, "Addition must be able to be performed on specified type " + nameof(T))
 T addition(T a, T b)
-    return(a + b);
+    return(a + b + c);
 ```
 <b><a name="example-4"> Example 4 </a></b>
 ```c
@@ -158,9 +159,8 @@ int, int division_with_remainder(int numerator, int denominator)
 ```c
 #weak           // The #weak attribute allows this function's behavior to be replaced at compile-time by another function with the same signature.
 print_message() // A function taking no arguments and returning nothing has a signature consisting of a single name and empty parentheses.
-{
     std::println("Good morning");
-};
+                // A function consisting of a single line, like any code block, can be written without the opening { and the closing };
 ```
 <b><a name="example-7"> Example 7 </a></b>
 ```c
@@ -177,12 +177,14 @@ outer_function(IntegerType valueA = IntegerType.max, IntegerType valueB)
     };
 
 
-    IntegerType myVal1 = inner_function<IntegerType>(valueB: valueA)    // No need to specify inner function's valueA as it has a default value
-    IntegerType myVal2 = inner_function<IntegerType>(myVal1, valueB)    // Regular C++-like function call
-    IntegerType myVal3 = inner_function<IntegerType>();                 // Using inner function's default parameters
-    /* IntegerType myVal4 = inner_function<IntegerType>(valueB: myVal1, valueA: myVal2); */ // ERROR: name-specified parameters must be in order.
+    IntegerType myVal1 = inner_function<IntegerType>(valueB: valueA)             // No need to specify inner function's valueA as it has a default value
+    #unused IntegerType myVal2 = inner_function<IntegerType>(myVal1, valueB)     // Regular C++-like function call
+    #unused IntegerType myVal3 = inner_function<IntegerType>();                  // Using inner function's default parameters
+    #unused IntegerType myVal4 = inner_function<>();                             // Automatic template parameter deduction (see Note 1)
+    /* IntegerType myVal5 = inner_function<>(valueB: myVal1, valueA: myVal2); */ // ERROR: name-specified parameters must be in order.
 };
 ```
+Note 1 (see [Example 7](#example-7)): Automatic template deduction will try `int` type first, as value `0` is an int literal. If `IntegerType` is `int`, this will succeed. If `IntegerType` is not `int`, conversion will have to happen, as the `#valid_if` attribute requires `AnotherIntegerType` to be the same as `IntegerType`, and `0` is deduced to be `int`. It will then attempt to convert the `0` `int` into `IntegerType` to put it into `AnotherIntegerType`, the same way `long i = 0;` would convert `0` into a `long` before putting it into `i`. As long as `0` can be converted into the destination type `IntegerType`, automatic template deduction will succeed. 
 
 <br>
 
