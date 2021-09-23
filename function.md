@@ -75,6 +75,7 @@ Functions are named objects that regroup a series of statements in a callable pa
 
 - #### fnct_parameter_initializer:
     - A default value to be assigned to [*fnct_parameter_name*](#fnct_parameter_name) if none is provided.
+    - See [Default parameter initializers](#default-parameter-initializers)
     - Valid if the value is of the same type as the parameter
     ```c
     typeof(fnct_parameter_name) == typeof(fnct_parameter_initializer)
@@ -162,3 +163,4 @@ print_message() // A function taking no arguments and returning nothing has a si
 
 ## TODO: Attributes
 ## TODO: Function Overloading
+## TODO: Default parameter initializers
