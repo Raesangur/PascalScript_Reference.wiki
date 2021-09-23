@@ -77,6 +77,7 @@ int addition(int... manyParameters)
 T addition(T a, T b)
     return(a + b);
 ```
+#### Example 4
 ```c
 int, int division_with_remainder(int numerator, int denominator)
 {
@@ -88,7 +89,7 @@ int, int division_with_remainder(int numerator, int denominator)
     return(result, remainder);
 };
 ```
-#### Example 4
+#### Example 5
 ```c
 // discardable attribute allows the return value to be discarded without warnings.
 // unused attribute allows the unusedValue variable to be unused without warnings.
@@ -99,7 +100,7 @@ int, int division_with_remainder(int numerator, int denominator)
     return(value.length());
 };
 ```
-#### Example 5
+#### Example 6
 ```c
 #weak           // The #weak attribute allows this function's behavior to be replaced at compile-time by another function with the same signature.
 print_message() // A function taking no arguments and returning nothing has a signature consisting of a single name and empty parentheses.
