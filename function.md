@@ -109,7 +109,7 @@ int addition(int a, int b)
 ```
 <b><a name="example-2"> Example 2 </a></b>
 ```c
-#overload    // warns if this function is not overriding another function with the same name
+#overload    // warns if this function is not overloading another function with the same name
 int addition(int... manyParameters)
 {
     std::println(manyParameters.count);
