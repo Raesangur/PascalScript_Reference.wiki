@@ -12,6 +12,11 @@
 - templates
     - `#template`
     - `#valid_if`
+- exceptions
+    - `throw`
+    - `try`
+    - `catch`
+    - `finally`
 - metadata & reflections
     - `typeof`
     - `sizeof`
