@@ -9,17 +9,16 @@
 <br>
 
 - switchee:
-    - Expression resulting in a numerical value, an enumerated value, a floating-point / fixed-point value, hashable value or a runtime type (as a pointer type or reference type).
+    - Expression resulting in a numerical value, an enumerated value, a floating-point, hashable value or a runtime type (as a pointer type or reference type).
 
 <br>
 
 - switch_epsilon:
     - valid if `typeof(switch_epsilon) == typeof(switchee)`
     - If unused, the preceding `;` may be skipped.
-    - Used only if *switchee* is a floating / fixed point-resulting expression
+    - Used only if *switchee* is a floating-point-resulting expression
         ```c
-        std::is_floating_point(typeof(switchee)) == true ||
-        std::is_fixed_point(typeof(switchee)) == true
+        std::is_floating_point(typeof(switchee)) == true
         ```
 
 <br>
@@ -111,13 +110,13 @@ Output:
 <br>
 
 ## `case(error)`
-Error cases work with switch cases switching on an enumerated value, floating / fixed point values, or with hashes.
+Error cases work with switch cases switching on an enumerated value, floating-point values, or with hashes.
 In the previous example, if `case(error)` was added, a warning would be produced, because there cannot be errors with the parsing of integer-based switch cases.
 If no error cases are provided, the default case would be used in case of an error.
 If neither error of default cases are provided, the switch case would be bypassed in case of an error.
 Runtime exceptions thrown from different cases do not trigger the error cases. These cases are strictly for parsing errors.
 The error case is hit in the following conditions:
-- for a floating / fixed point value:
+- for a floating-point value:
     - any NaN value
     - infinity
     -  -infinity
@@ -144,8 +143,8 @@ The `#likely` and `#unlikely` attributes allow for smart compiler optimizations,
 
 <br>
 
-## Floating / Fixed point support
-Switch cases can switch on floating / fixed point numbers. An  ε must then be provided as 2nd argument to the switch keyword. (Otherwise, `typeof(switchee).epsilon` is used as default value).
+## Floating-point support
+Switch cases can switch on floating-point numbers. An  ε must then be provided as 2nd argument to the switch keyword. (Otherwise, `typeof(switchee).epsilon` is used as default value).
 
 ```c
 float var = 3.141592;
@@ -173,7 +172,7 @@ If the 1st line was `float var = float.NaN;`, `float var = float.infinity;` or `
 <br>
 
 ## Hashing
-Beside integers, enums and floating / fixed point values, it is also possible to switch on other hashable values, such a strings or arrays.
+Beside integers, enums and floating-point values, it is also possible to switch on other hashable values, such a strings or arrays.
 A hash function must then be provided as 2nd argument to the `switch` keyword. (Otherwise std::hash is used).
 ```c
 std::string var = "Good morning";
