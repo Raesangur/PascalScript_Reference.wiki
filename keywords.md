@@ -38,7 +38,7 @@
         - `uint8`, `uint16`, `uint32`, `uint64`, `int8`, `int16`, `int32`, `int64`
         - `ulong`, `long`
         - `ufloat`, `float`
-        - `ufloat16`, `ufloat32`, `ufloat64`, `float16`, `float32`, `float64`
+        - `float16`, `float32`, `float64`
         - `bool`
         - `void`
         - `char`, `char8`, `char16`, `char32`
