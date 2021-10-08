@@ -96,6 +96,7 @@
         - `operator::`
         - `operator,`
         - `operator?:`
+        - `operator??`
         - `operator...`
 - misc
     - `using`
