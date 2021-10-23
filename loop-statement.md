@@ -14,7 +14,7 @@
 - <a name="loop_attributes"><b> loop_attributes: </a></b>
     - Any of:
         - [`#infinite`](#infinite)
-        - [`#parallel`](#parallel)
+        - [`#parallel`](#parallelthreads)
 
 - do_loop_statement:
 	> `do loop`(<sup><sub>(optional)</sub></sup> *loop_init_statement*; *loop_condition*; <sup><sub>(optional)</sub></sup> *loop_iteration_expression*) *loop_block*
