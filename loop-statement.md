@@ -2,10 +2,10 @@
 <details open>
     <summary> Detailed Syntax </summary>
 
-- loop_statement:
-    > `loop`(<sup><sub>(optional)</sub></sup> *loop_init_statement*; *loop_condition*; <sup><sub>(optional)</sub></sup> *loop_iteration_expression*) *loop_block*
+- <b><a name="loop_statement"> loop_statement: </a><b>
+    > `loop`(<sup><sub>(optional)</sub></sup> [*loop_init_statement*](#loop_init_statement); [*loop_condition*](#loop_condition); <sup><sub>(optional)</sub></sup> [*loop_iteration_expression*](#loop_iteration_expression)) [*loop_block*](#loop_block)
     - or 
-    > `loop`(<sup><sub>(optional)</sub></sup> *loop_init_statement*; *ranged_loop_declaration* `in` *loop_expression* ) *loop_block*
+    > `loop`(<sup><sub>(optional)</sub></sup> [*loop_init_statement*](#loop_init_statement); [*ranged_loop_declaration*](#ranged_loop_declaration) `in` [*loop_expression*](loop_expression)) [*loop_block*](#loop_block)
 
 <br>
 
