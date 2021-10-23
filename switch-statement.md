@@ -27,7 +27,7 @@
     - If unused, the preceding `;` may be skipped.
     - valid if *switch_hash_function* is a `constexpr` function taking *switchee* as a single parameter and returning an integer
         ```c
-        using shf = switch_hash_function,
+        define shf = switch_hash_function,
         std::is_function(shf) == true &&
         std::is_constexpr(shf) == true &&
         std::parameters(shf).count == 1 &&
