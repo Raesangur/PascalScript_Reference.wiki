@@ -4,10 +4,11 @@
         - [`case(error)`](https://github.com/Raesangur/PascalScript_Ideas/wiki/switch-statement#caseerror)
     - [`#likely`, `#unlikely`](https://github.com/Raesangur/PascalScript_Ideas/wiki/switch-statement#likely-unlikely)
     - [`continue`](https://github.com/Raesangur/PascalScript_Ideas/wiki/switch-statement#fallthrough)
-- [`for`](https://github.com/Raesangur/PascalScript_Ideas/wiki/for-statement)
-    - [`do...for`](https://github.com/Raesangur/PascalScript_Ideas/wiki/for-statement#dofor-loop)
-    - [`in`](https://github.com/Raesangur/PascalScript_Ideas/wiki/for-statement#range-based-loop)
+- [`loop`](https://github.com/Raesangur/PascalScript_Ideas/wiki/loop-statement)
+    - [`do...loop`](https://github.com/Raesangur/PascalScript_Ideas/wiki/loop-statement#doloop-loop)
+    - [`in`](https://github.com/Raesangur/PascalScript_Ideas/wiki/loop-statement#range-based-loop)
     - `#parallel`
+    - `#infinite`
 - [functions](https://github.com/Raesangur/PascalScript_Ideas/wiki/function)
     - `return`
 - templates
