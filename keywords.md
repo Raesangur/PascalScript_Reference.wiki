@@ -11,6 +11,16 @@
     - `#infinite`
 - [functions](https://github.com/Raesangur/PascalScript_Ideas/wiki/function)
     - `return`
+    - `#discardable`
+    - `#throws`
+    - `#weak`
+    - `#default`
+    - `#delete`
+    - `#overload`
+    - `#override`
+    - `#virtual`
+    - `#inline`
+    - `#interrupt`
 - templates
     - `#template`
     - `#valid_if`
@@ -70,7 +80,7 @@
         - `operator/`
         - `operator%`
         - `operator~`
-        - `operator&` 
+        - `operator&` 
         - `operator|`
         - `operator^`
         - `operator<<`
