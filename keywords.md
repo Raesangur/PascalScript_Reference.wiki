@@ -7,6 +7,7 @@
 - [`for`](https://github.com/Raesangur/PascalScript_Ideas/wiki/for-statement)
     - [`do...for`](https://github.com/Raesangur/PascalScript_Ideas/wiki/for-statement#dofor-loop)
     - [`in`](https://github.com/Raesangur/PascalScript_Ideas/wiki/for-statement#range-based-loop)
+    - `#parallel`
 - [functions](https://github.com/Raesangur/PascalScript_Ideas/wiki/function)
     - `return`
 - templates
