@@ -16,12 +16,12 @@
         - [`#infinite`](#infinite)
         - [`#parallel`](#parallelthreads)
 
-- do_loop_statement:
+- <b><a name="do_loop_statement"> do_loop_statement: </a><b>
 	> `do loop`(<sup><sub>(optional)</sub></sup> *loop_init_statement*; *loop_condition*; <sup><sub>(optional)</sub></sup> *loop_iteration_expression*) *loop_block*
 
 <br>
 
-- loop_init_statement:
+- <b><a name="loop_init_statement"> loop_init_statement: </a><b>
     - <sup><sub>(1 ... n)</sub></sup> comma-separated declarations.
     - If used, must end in a `;`. If unused, `;` may be skipped.
     - Will be executed once before the beginning of the loop.
@@ -29,33 +29,33 @@
 
 <br>
 
-- loop_condition:
+- <b><a name="loop_condition"> loop_condition: </a><b>
     - A boolean-resulting expression.
     - In a regular or range-based `loop` loop, this expression is evaluated at the beginning of every iteration of the loop, including the first one.
     - In a `do...loop` loop, this expression is evaluated at the end of every iteration of the loop.
 
 <br>
 
-- loop_iteration_expression:
+- <b><a name="loop_iteration_expression"> loop_iteration_expression: </a><b>
     - <sup><sub>(1 ... n)</sub></sup> comma-separated expressions to be executed at the end of the *loop_block*.
     - If unused, the preceding `;` may be skipped.
     
 <br>
 
-- loop_block:
+- <b><a name="loop_block"> loop_block: </a><b>
     > {
     > &nbsp;&nbsp;&nbsp;&nbsp;<sup><sub>(0 ... n)</sub></sup> statement
     > };
     
 <br>
 
-- ranged_loop_declaration:
+- <b><a name="ranged_loop_declaration"> ranged_loop_declaration: </a><b>
     - A declaration of a variable of type `typeof(*ranged_loop_expression.begin())` or `typeof(*ranged_loop_expression.begin())&`.
     - The variable declared in the *ranged_loop_declaration* will be updated before each iteration of the loop
     
 <br>
 
-- ranged_loop_expression:
+- <b><a name="ranged_loop_expression"> ranged_loop_expression: </a><b>
     - An expression which resulting value has a `begin()` and `end()` function defined, that both return an object defining the `++operator` or the `operator++`
         ```c
         using rfe = ranged_loop_expression,
