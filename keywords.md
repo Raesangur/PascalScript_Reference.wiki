@@ -7,8 +7,8 @@
 - [`loop`](https://github.com/Raesangur/PascalScript_Ideas/wiki/loop-statement)
     - [`do...loop`](https://github.com/Raesangur/PascalScript_Ideas/wiki/loop-statement#doloop-loop)
     - [`in`](https://github.com/Raesangur/PascalScript_Ideas/wiki/loop-statement#range-based-loop)
-    - `#parallel`
-    - `#infinite`
+    - [`#infinite`](https://github.com/Raesangur/PascalScript_Ideas/wiki/loop-statement#infinite)
+    - [`#parallel`](https://github.com/Raesangur/PascalScript_Ideas/wiki/loop-statement#parallel)
 - [functions](https://github.com/Raesangur/PascalScript_Ideas/wiki/function)
     - `return`
     - `#discardable`
