@@ -220,6 +220,17 @@ Output:
 The `#infinite` attribute allows for better compiler optimization and warnings. A `loop` with the *loop_condition* evaluating to a compile-time `true` will emit an infinite loop warning.
 Adding the `#infinite` attribute suppresses the warning and can allow for better optimization of the loop.
 If the loop's condition doesn't evaluate to `true` but the `#infinite` attribute is present, a warning will also be emitted.
+```c
+#infinite
+loop(true)                          // Would generally emit a warning
+    std::println("Good morning");
+```
 
 ### `#parallel(threads)`
-The `#parallel` attribute is an optimization hint to run the loop in parallel on as many threads as specified if possible. Leaving this field empty (with or without parentheses) will take as many threads as recommended for the targeted platform. 
+The `#parallel` attribute is an optimization hint to run the loop in parallel on as many threads as specified if possible, modulo the numbers of iterations (if known at compile-time). Leaving this field empty (with or without parentheses) will take as many threads as recommended for the targeted platform.
+```c
+int[10] values;
+#parallel(4)
+loop(int i in [0 ... 10])
+    values[i] = i * 2;
+```
