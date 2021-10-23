@@ -11,13 +11,16 @@
 
 <br>
 
+- <b><a name="do_loop_statement"> do_loop_statement: </a></b>
+    > <sup><sub>(optional)</sub></sup> [*loop_attributes*](#loop_attributes)
+	> `do loop`(<sup><sub>(optional)</sub></sup> [*loop_init_statement*](#loop_init_statement); [*loop_condition*](#loop_condition); <sup><sub>(optional)</sub></sup> [*loop_iteration_expression*](#loop_iteration_expression)) [*loop_block*](#loop_block)
+
+<br>
+
 - <a name="loop_attributes"><b> loop_attributes: </a></b>
     - Any of:
         - [`#infinite`](#infinite)
         - [`#parallel`](#parallelthreads)
-
-- <b><a name="do_loop_statement"> do_loop_statement: </a></b>
-	> `do loop`(<sup><sub>(optional)</sub></sup> *loop_init_statement*; *loop_condition*; <sup><sub>(optional)</sub></sup> *loop_iteration_expression*) *loop_block*
 
 <br>
 
@@ -25,7 +28,7 @@
     - <sup><sub>(1 ... n)</sub></sup> comma-separated declarations.
     - If used, must end in a `;`. If unused, `;` may be skipped.
     - Will be executed once before the beginning of the loop.
-    - Variables declared in the *loop_init_statement* in the same scope as variables declared in the *loop_block*.
+    - Variables declared in the [*loop_init_statement*](#loop_init_statement) in the same scope as variables declared in the [*loop_block*](#loop_block).
 
 <br>
 
@@ -51,14 +54,14 @@
 
 - <b><a name="ranged_loop_declaration"> ranged_loop_declaration: </a></b>
     - A declaration of a variable of type `typeof(*ranged_loop_expression.begin())` or `typeof(*ranged_loop_expression.begin())&`.
-    - The variable declared in the *ranged_loop_declaration* will be updated before each iteration of the loop
+    - The variable declared in the [*ranged_loop_declaration*](#ranged_loop_declaration) will be updated before each iteration of the loop
     
 <br>
 
 - <b><a name="ranged_loop_expression"> ranged_loop_expression: </a></b>
     - An expression which resulting value has a `begin()` and `end()` function defined, that both return an object defining the `++operator` or the `operator++`
         ```c
-        using rfe = ranged_loop_expression,
+        define rfe = ranged_loop_expression,
         memberof<rfe>(begin()) == true &&
         memberof<rfe>(end()) == true &&
         std::returns(rfe.begin()).type == std::returns(rfe.end()).type &&
@@ -120,7 +123,7 @@ A special flavor of the `loop` loop is the `do...loop` loop, in which the condit
 
 ## range-based loop
 `loop` statements can also be used to loop over an iterating range of values, such as an array, a string literal or any standard library containers.
-The keyword `in` is used to denote the *ranged_loop_declaration* from the *ranged_loop_expression*.
+The keyword `in` is used to denote the [*ranged_loop_declaration*](#ranged_loop_declaration) from the [*ranged_loop_expression*](#ranged_loop_expression).
 These ranged-based `loop` loops need the iterating object to have the `begin()` and `end()` methods defined, that both return an object able to iterate with the `++operator` or `operator++` and compare with the `operator==`.
 These range-based `loop` loops will simply expand in a regular `loop` loop, where syntax (1) is equivalent to syntax (2).
 ```c
@@ -224,7 +227,7 @@ Output:
 
 ## [Attributes](https://github.com/Raesangur/PascalScript_Reference/wiki/attribute)
 ### `#infinite`
-The `#infinite` attribute allows for better compiler optimization and warnings. A `loop` with the *loop_condition* evaluating to a compile-time `true` will emit an infinite loop warning.
+The `#infinite` attribute allows for better compiler optimization and warnings. A `loop` with the [*loop_condition*](#loop_condition) evaluating to a compile-time `true` will emit an infinite loop warning.
 Adding the `#infinite` attribute suppresses the warning and can allow for better optimization of the loop.
 If the loop's condition doesn't evaluate to `true` but the `#infinite` attribute is present, a warning will also be emitted.
 ```c
