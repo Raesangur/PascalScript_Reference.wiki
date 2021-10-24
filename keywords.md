@@ -113,3 +113,5 @@
         - `operator...`
 - misc
     - `define`
+    - [General Attributes](https://github.com/Raesangur/PascalScript_Reference/wiki/attribute#general-attributes):
+        - [`#address`](https://github.com/Raesangur/PascalScript_Reference/wiki/attribute#address)
