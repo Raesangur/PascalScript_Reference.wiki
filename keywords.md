@@ -11,16 +11,17 @@
     - [`#parallel`](https://github.com/Raesangur/PascalScript_Ideas/wiki/loop-statement#parallel)
 - [functions](https://github.com/Raesangur/PascalScript_Ideas/wiki/function)
     - `return`
-    - `#discardable`
-    - `#throws`
-    - `#weak`
-    - `#default`
-    - `#delete`
-    - `#overload`
-    - `#override`
-    - `#virtual`
-    - `#inline`
-    - `#interrupt`
+    - Attributes:
+        - `#discardable`
+        - `#throws`
+        - `#weak`
+        - `#default`
+        - `#delete`
+        - `#overload`
+        - `#override`
+        - `#virtual`
+        - `#inline`
+        - `#interrupt`
 - templates
     - `#template`
     - `#valid_if`
