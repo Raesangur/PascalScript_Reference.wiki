@@ -310,9 +310,15 @@ The following attributes are available for functions:
 
 - <a name="virtual"><b> `#virtual`: </b></a>
 
-- <a name="inline"><b> `#inline`: </b></a>
+- <a name="inline"><b> `#inline(level)`: </b></a>
+    - The `#inline` attribute is a compiler hint to increase the likelyhood of the compiler completely inlining a function.
+    - The `#inline(force)` attribute forces the compiler to inline the function, unless it is not possible to do so. This is not an inline guarantee.
+    - The `#inline(never)` attribute prevents the compiler from inlining the function. This guarantees the function never gets inlined.
 
 - <a name="interrupt"><b> `#interrupt`: </b></a>
+    - The `#interrupt` attribute is used for interrupt functions that may be called from outside of the program execution flow and interrupt it.
+    - The compiler will generate function entry and exit to preserve the current state of the program at the entry and exit of the specified function.
+    - The compiler will check globals accessed in the function to make sure these are not wrongfully optimized (removing the need of the `volatile` keyword).
 
 
 ## TODO: Acces Specifiers
