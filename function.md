@@ -6,7 +6,7 @@ Functions are named objects that regroup a series of statements in a callable pa
 - <b><a name="function_statement"> function_statement: </a></b>
     > <sup><sub>(optional)</sub></sup> [*fnct_attributes*](#fnct_attributes) <br>
     > <sup><sub>(optional)</sub></sup> [*fnct_template_decl*](#fnct_template_decl) <br>
-    > <sup><sub>(optional)</sub></sup> [*fnct_return_decl*](#fnct_return_decl) [*fnct_name*](#fnct_name) (<sup><sub>(optional)</sub></sup> [*parameter_list*](#parameter_list)) <br>
+    > `function` [*fnct_name*](#fnct_name) (<sup><sub>(optional)</sub></sup> [*parameter_list*](#parameter_list)) <sup><sub>(optional)</sub></sup> -> [*fnct_return_decl*](#fnct_return_decl)<br>;
     > [*fnct_body_block*](#fnct_body_block)
 
 - <b><a name="fnct_attributes"> fnct_attributes: </a></b>
@@ -102,15 +102,13 @@ Functions are named objects that regroup a series of statements in a callable pa
 ### Examples
 <b><a name="example-1"> Example 1 </a></b>
 ```c
-int addition(int a, int b)
-{
+function addition(int a, int b) -> int;
     return(a + b);
-};
 ```
 <b><a name="example-2"> Example 2 </a></b>
 ```c
 #overload    // warns if this function is not overloading another function with the same name
-int addition(int... manyParameters)
+function addition(int... manyParameters) -> int;
 {
     std::println(manyParameters.count);
     std::println("Starts with: " + manyParameters[0]);
@@ -129,12 +127,12 @@ int addition(int... manyParameters)
 #template<type T, T c = 0>
 #valid_if(memberof<T>(operator+(T)) == true &&
            std::returns(T.operator+(T)).type == T, "Addition must be able to be performed on specified type " + nameof(T))
-T addition(T a, T b)
+function addition(T a, T b) -> T;
     return(a + b + c);
 ```
 <b><a name="example-4"> Example 4 </a></b>
 ```c
-int, int division_with_remainder(int numerator, int denominator)
+function division_with_remainder(int numerator, int denominator) -> int, int;
 {
     // Division by 0 is defined behavior, returns typeof(numerator).max
     // Modulo by 0 is defined behavior, returns 0
@@ -148,7 +146,7 @@ int, int division_with_remainder(int numerator, int denominator)
 ```c
 // discardable attribute allows the return value to be discarded without warnings.
 // unused attribute allows the unusedValue variable to be unused without warnings.
-#discardable int print_int(int valueToPrint, #unused int unusedValue)
+function print_int(int valueToPrint, #unused int unusedValue) -> #discardable int;
 {
     std::string value = valueToPrint.to_string();
     std::println(value);
@@ -158,7 +156,7 @@ int, int division_with_remainder(int numerator, int denominator)
 <b><a name="example-6"> Example 6 </a></b>
 ```c
 #weak           // The #weak attribute allows this function's behavior to be replaced at compile-time by another function with the same signature.
-print_message() // A function taking no arguments and returning nothing has a signature consisting of a single name and empty parentheses.
+function print_message() // A function taking no arguments and returning nothing has a signature consisting of a single name and empty parentheses.
     std::println("Good morning");
                 // A function consisting of a single line, like any code block, can be written without the opening { and the closing };
 ```
@@ -166,12 +164,13 @@ print_message() // A function taking no arguments and returning nothing has a si
 ```c
 #template<type IntegerType>
 #valid_if(std::is_integer(IntegerType))
-outer_function(IntegerType valueA = IntegerType.max, IntegerType valueB)
+function outer_function(IntegerType valueA = IntegerType.max, IntegerType valueB)
 {
     // Embedded function
     #template<type AnotherIntegerType>
     #valid_if(AnotherIntegerType == IntegerType)
-    AnotherIntegerType inner_function(AnotherIntegerType valueA = 0, IntegerType valueB = 0)  // inner_function valueA and valueB shadow outer_function's variables
+    function inner_function(AnotherIntegerType valueA = 0, IntegerType valueB = 0) -> AnotherIntegerType
+    // inner_function's valueA and valueB shadow outer_function's variables
     {
         return(valueA + valueB);
     };
