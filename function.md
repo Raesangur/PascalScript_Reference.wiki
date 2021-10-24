@@ -6,7 +6,7 @@ Functions are named objects that regroup a series of statements in a callable pa
 - <b><a name="function_statement"> function_statement: </a></b>
     > <sup><sub>(optional)</sub></sup> [*fnct_attributes*](#fnct_attributes) <br>
     > <sup><sub>(optional)</sub></sup> [*fnct_template_decl*](#fnct_template_decl) <br>
-    > `function` [*fnct_name*](#fnct_name) (<sup><sub>(optional)</sub></sup> [*parameter_list*](#parameter_list)) <sup><sub>(optional)</sub></sup> -> [*fnct_return_decl*](#fnct_return_decl)<br>;
+    > <sup><sub>(optional)</sub></sup> [*fnct_access_specifiers*](#fnct_access_specifiers) `function` [*fnct_name*](#fnct_name) (<sup><sub>(optional)</sub></sup> [*parameter_list*](#parameter_list)) <sup><sub>(optional)</sub></sup> -> [*fnct_return_decl*](#fnct_return_decl)<br>;
     > [*fnct_body_block*](#fnct_body_block)
 
 - <b><a name="fnct_attributes"> fnct_attributes: </a></b>
@@ -29,10 +29,12 @@ Functions are named objects that regroup a series of statements in a callable pa
     > `#template`<[*template_parameter_list*](#template_parameter_list)> <br>
     > <sup><sub>(optional)</sub></sup> `#valid_if`([*template_constraint*](#template_constraint) <sup><sub>(optional)</sub></sup>, [*template_constraint_message*](#template_constraint_message))
 
-
-- <b><a name="fnct_return_decl"> fnct_return_decl: </a></b>
-    - Zero or more comma-separated return types declarators. If the function does not return a value, this field can be empty.
-    > <sup><sub>(0 ... n)</sub></sup> type, (last `,` omitted)
+- <b><a name="fnct_access_specifier"> fnct_access_specifier: </a></b>
+    - TODO: SEE ACCESS SPECIFIERS
+    - One of:
+        - `public`
+        - `protected`
+        - `private`
 
 - <b><a name="fnct_name"> fnct_name: </a></b>
     - Function name declarator. If another function with the same name, [overload](#function-overloading) rules applies.
@@ -43,6 +45,10 @@ Functions are named objects that regroup a series of statements in a callable pa
     - Each function parameter can take the following syntax:
         > <sup><sub>(0 ... n)</sub></sup> [*fnct_parameter_attribute*](#fnct_parameter_attribute) type [*fnct_parameter_name*](#fnct_parameter_name) <sup><sub>(optional)</sub></sup> = [*fnct_parameter_initializer*](#fnct_parameter_initializer)
 
+- <b><a name="fnct_return_decl"> fnct_return_decl: </a></b>
+    - Zero or more comma-separated return types declarators. If the function does not return a value, this field can be empty.
+    - This field, if not empty, is preceded by the `->` operator.
+    > <sup><sub>(0 ... n)</sub></sup> type, (last `,` omitted)
 
 - <b><a name="fnct_body_block"> fnct_body_block: </a></b>
     - Block of several instructions to be executed on function call.
@@ -102,13 +108,13 @@ Functions are named objects that regroup a series of statements in a callable pa
 ### Examples
 <b><a name="example-1"> Example 1 </a></b>
 ```c
-function addition(int a, int b) -> int;
+public function addition(int a, int b) -> int;
     return(a + b);
 ```
 <b><a name="example-2"> Example 2 </a></b>
 ```c
 #overload    // warns if this function is not overloading another function with the same name
-function addition(int... manyParameters) -> int;
+public function addition(int... manyParameters) -> int;
 {
     std::println(manyParameters.count);
     std::println("Starts with: " + manyParameters[0]);
@@ -127,12 +133,13 @@ function addition(int... manyParameters) -> int;
 #template<type T, T c = 0>
 #valid_if(memberof<T>(operator+(T)) == true &&
            std::returns(T.operator+(T)).type == T, "Addition must be able to be performed on specified type " + nameof(T))
-function addition(T a, T b) -> T;
+public function addition(T a, T b) -> T;
     return(a + b + c);
 ```
 <b><a name="example-4"> Example 4 </a></b>
 ```c
-function division_with_remainder(int numerator, int denominator) -> int, int;
+// a protected function is visible in the same module and all submodules
+protected function division_with_remainder(int numerator, int denominator) -> int, int;
 {
     // Division by 0 is defined behavior, returns typeof(numerator).max
     // Modulo by 0 is defined behavior, returns 0
@@ -146,35 +153,49 @@ function division_with_remainder(int numerator, int denominator) -> int, int;
 ```c
 // discardable attribute allows the return value to be discarded without warnings.
 // unused attribute allows the unusedValue variable to be unused without warnings.
-function print_int(int valueToPrint, #unused int unusedValue) -> #discardable int;
+private function print_int(int valueToPrint, #unused int unusedValue = 0) -> #discardable int;
 {
     std::string value = valueToPrint.to_string();
     std::println(value);
     return(value.length());
 };
+
+public function foo();
+{
+    // Call the `print_int` function will all parameters
+    print_int(1, 0);
+
+    // Call the `print_int` function with only the non-default parameter
+    print_int(2);
+
+    // Call the `print_int` function by specifying parameter access
+    print_int(valueToPrint: 2);
+};
 ```
 <b><a name="example-6"> Example 6 </a></b>
 ```c
 #weak           // The #weak attribute allows this function's behavior to be replaced at compile-time by another function with the same signature.
-function print_message() // A function taking no arguments and returning nothing has a signature consisting of a single name and empty parentheses.
+public function print_message(); // A function taking no arguments and returning nothing has a signature consisting of a single name and empty parentheses.
     std::println("Good morning");
                 // A function consisting of a single line, like any code block, can be written without the opening { and the closing };
 ```
 <b><a name="example-7"> Example 7 </a></b>
 ```c
+// A function with no access specifier will default to `protected`.
 #template<type IntegerType>
 #valid_if(std::is_integer(IntegerType))
-function outer_function(IntegerType valueA = IntegerType.max, IntegerType valueB)
+function outer_function(IntegerType valueA = IntegerType.max, IntegerType valueB);
 {
     // Embedded function
     #template<type AnotherIntegerType>
     #valid_if(AnotherIntegerType == IntegerType)
-    function inner_function(AnotherIntegerType valueA = 0, IntegerType valueB = 0) -> AnotherIntegerType
+    public function inner_function(AnotherIntegerType valueA = 0, IntegerType valueB = 0) -> AnotherIntegerType;
     // inner_function's valueA and valueB shadow outer_function's variables
     {
         return(valueA + valueB);
     };
 
+    // inner_function being public means it is accessible via outer_function<T>::inner_function
 
     IntegerType myVal1 = inner_function<IntegerType>(valueB: valueA)             // No need to specify inner function's valueA as it has a default value
     #unused IntegerType myVal2 = inner_function<IntegerType>(myVal1, valueB)     // Regular C++-like function call
@@ -183,12 +204,120 @@ function outer_function(IntegerType valueA = IntegerType.max, IntegerType valueB
     /* IntegerType myVal5 = inner_function<>(valueB: myVal1, valueA: myVal2); */ // ERROR: name-specified parameters must be in order.
 };
 ```
+
 Note 1 (see [Example 7](#example-7)): Automatic template deduction will try `int` type first, as value `0` is an int literal. If `IntegerType` is `int`, this will succeed. If `IntegerType` is not `int`, conversion will have to happen, as the `#valid_if` attribute requires `AnotherIntegerType` to be the same as `IntegerType`, and `0` is deduced to be `int`. It will then attempt to convert the `0` `int` into `IntegerType` to put it into `AnotherIntegerType`, the same way `long i = 0;` would convert `0` into a `long` before putting it into `i`. As long as `0` can be converted into the destination type `IntegerType`, automatic template deduction will succeed. 
 
 <br>
 
-## TODO: Attributes
+## Attributes
+[Attributes](https://github.com/Raesangur/PascalScript_Ideas/wiki/attribute) can be added to the front of a function, preceded by a `#` operator, to add extra information to the function, either for compilation optimization, for warning supression (or to add warnings), or to add some features to the function.
+The following attributes are available for functions:
+- <a name="discardable"><b> `#discardable`: </b></a>
+    - The `#discardable` attribute is applied specifically to the return parameters, either as a whole or for each parameter individually. This attribute suppresses warnings if the return values are not captured during the function call.
+    ```c
+        function foo() -> #discardable int;
+            return(1);
+
+        function bar() -> #discardable (int, int);
+            return(2, 3);
+
+        function baz() -> int, #discardable int;
+        {
+            return(4, 5);
+        };
+    ```
+
+- <a name="weak"><b> `#weak`: </b></a>
+    - When the `weak` attribute is applied to a function, this means that a function of similar signature can completely overrite the `weak` function. The `weak` function then acts as a *default* implementation of the function, that can be overritten if desired.
+    - An example of this are all the functions and classes of the Standard PascalScript Library, that are all marked `weak` to allow for default functionalities to be customized.
+    ```c
+    #weak
+    public function foo();
+        println("Default foo");
+
+    #weak
+    public function foo(int a);
+        printlb("Default foo with parameter");
+
+    public function foo();
+        println("Good morning");
+
+    //Error, name conflict between overloaded function foo (with good morning) and foo (with good evening)
+    /* public function foo();
+        printlb("Good evening");
+    */
+
+    public function bar();
+    {
+        foo();
+        foo(0);
+    };
+    ```
+    Output:
+    > Good morning
+    > Default foo with parameters
+
+- <a name="default"><b> `#default`: </b></a>
+    - In classes, some [methods have default implementations](#default-methods), that can be specified using the `default` attribute. Using the `default` attribute before a function signature means that no [*fnct_body_block*](#fnct_body_block) is given, and that the default behavior is instead desired. This is only a tool for verbosity.
+    ```c
+    // These two classes will behave the same
+    public class Foo
+    {
+        int a = 0;
+
+        #default
+        constructor();
+
+        #default
+        operator==();
+    };
+    public class Bar
+    {
+        int a = 0;
+    };
+    ```
+    ```c
+    public class Baz
+    {
+        int a = 0;
+
+        // Error: a default method cannot have a body
+        /* #default
+        constructor();
+        {
+            a = 1;
+        }; */
+    };
+    ```
+
+- <a name="delete"><b> `#delete`: </b></a>
+    - Similar to [#default](#default), the `delete` attributes applies to methods with a default implementation. The `delete` attribute tells the compiler not to have any implementation of the specific method.
+    ```c
+    public class Foo
+    {
+        int a = 0;
+
+        #delete constructor();
+
+        constructor(int val);
+            a = val;
+    };
+    ```
+
+- <a name="overload"><b> `#overload`: </b></a>
+
+- <a name="override"><b> `#override`: </b></a>
+
+- <a name="virtual"><b> `#virtual`: </b></a>
+
+- <a name="inline"><b> `#inline`: </b></a>
+
+- <a name="interrupt"><b> `#interrupt`: </b></a>
+
+
+## TODO: Acces Specifiers
 ## TODO: Function Overloading
 ## TODO: Default parameter initializers
 ## TODO: Name-specified parameters
 ## TODO: Variadic functions
+## TODO: Default methods
