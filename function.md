@@ -328,8 +328,70 @@ The different functions access specifiers are:
     - `protected`: The function is only visible in the same module and its submodules.
     - `private`: The function is only visible in the same module.
 
-## TODO: Function Overloading
-## TODO: Default parameter initializers
+## Function Overloading
+Function overloading allows two function with different input or output parameters to share the same name. The function which signature matches the call will be resolved and called.
+The `#overload` attribute on two functions sharing the same name is a warning tool that checks if there exists another function with a identical name (but different input / output parameters), and emits a warning if there is no function to overload.
+
+```c
+#overload
+function foo();                 // FOO 1
+    return;
+
+#overload
+function foo(int);              // FOO 2
+    return;
+
+#overload
+function foo() -> int;          // FOO 3
+    return;
+
+// This will emit a warning as there are no other functions with the name `fo`
+#overload
+function fo(int) -> int;        // FO 1
+    return;
+
+// Without the #overload attribute, a warning is never emitted
+function foo(int) -> int;       // FOO 4
+    return;
+
+function fo();                  // FO 2
+    return;
+
+function foo(std::string);      // FOO 5
+    return;
+
+function foo() -> std::string;  // FOO 6
+    return;
+
+function main();
+{
+    foo();                  // Calls FOO 1
+    foo(0);                 // Calls FOO 2
+    int a = foo();          // Calls FOO 3
+    std::string b = foo();  // Calls FOO 6
+};
+```
+
+## Default parameter initializers
+Default parameter initializers can be added to any function parameters to give them a default value that will be inserted into them if a value is not provided instead.
+
+```c
+function foo(int a = 2, int b = 0) -> int;
+    return a + b;
+
+function bar(int a = 0, int b) -> int;
+    return a + b;
+
+
+function main();
+{
+    std::println(foo());    // Prints 2
+    std::println(bar(b: 3));// Prints 3
+    std::println(foo(1, 2));// Prints 3
+    std::println(foo(0));   // Prints 0
+};
+```
+
 ## TODO: Name-specified parameters
 ## TODO: Variadic functions
 ## TODO: Default methods
