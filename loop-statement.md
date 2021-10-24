@@ -136,10 +136,10 @@ loop(int i in [0 ... 9])
 // Syntax (2)
 // ranged_loop_expression was of type int[]&&;
 // int[].begin() and int[].end() returns an int*
-loop(int[]&& __expression = [0 ... 9],
-    int* __it = __expression.begin();
-    __it < __expression.end();
-    ++__it)    // If ++operator() is not available for iterator type, will try with operator++()
+loop(int[] expression = [0 ... 9],
+    int* it = expression.begin();
+    it < expression.end();
+    ++it)    // If ++operator() is not available for iterator type, will try with operator++()
 {
     int i = *it;
     // ranged-based loop statements begin here:
@@ -167,13 +167,13 @@ loop(int i in [0 ... 5])
 };
 // Syntax (2) <- Will be generated from Syntax (1)
 std::println("EXAMPLE 1 - Syntax 2");
-loop(int[]&& __expression = [0 ... 5],
-    int* __begin = __expression.begin(),
-    int* __it = __begin;
-    __it < __expression.end(); ++__it)
+loop(int[] expression = [0 ... 5],
+    int* begin = expression.begin(),
+    int* it = begin;
+    it < expression.end(); ++it)
 {
     int i = *it;
-    std::print((__it - __begin) + i);       // loop.index is simply substituted
+    std::print((it - begin) + i);       // loop.index is simply substituted
 };
 
 // EXAMPLE (2)
@@ -184,8 +184,8 @@ loop(int i = 5; i < 10; i++)
 
 // Syntax (2) <- Will be generated from Syntax (1)
 std::println("EXAMPLE 2 - Syntax 2");
-loop(int __begin = 5, int i = 5; i < 10; i++)
-    std::print(i - (i - __begin));
+loop(int begin = 5, int i = 5; i < 10; i++)
+    std::print(i - (i - begin));
 
 // EXAMPLE (3)
 // Syntax (1)
@@ -201,11 +201,11 @@ loop(int i = 0; i < 5; i++)
 // Syntax (2) <- Will be generated from Syntax (1)
 // loop indexing variable and modified during execution, a standalone index will be generated
 std::println("EXAMPLE 3 - Syntax 2");
-loop(int __index = 0, int i = 0; i < 5; __index++, i++)
+loop(int index = 0, int i = 0; i < 5; index++, i++)
 {
-    std::print(i + __index);
+    std::print(i + index);
 
-    if(__index == 3)
+    if(index == 3)
         i = 5;
 };
 ```
