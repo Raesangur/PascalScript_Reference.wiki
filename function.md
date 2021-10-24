@@ -321,7 +321,13 @@ The following attributes are available for functions:
     - The compiler will check globals accessed in the function to make sure these are not wrongfully optimized (removing the need of the `volatile` keyword).
 
 
-## TODO: Acces Specifiers
+## Access Specifiers
+Access Specifiers are used for inclusion in [modules](https://github.com/Raesangur/PascalScript_Reference/wiki/modules). The different function access specifiers allow for a specific function to be visible in all files including the module, in all submodules or only within a specific module. If no access specifiers are specified for a function, the `protected` access specifier is implied. 
+The different functions access specifiers are:
+    - `public`: The function is visible to all modules including the specific module.
+    - `protected`: The function is only visible in the same module and its submodules.
+    - `private`: The function is only visible in the same module.
+
 ## TODO: Function Overloading
 ## TODO: Default parameter initializers
 ## TODO: Name-specified parameters
