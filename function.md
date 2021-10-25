@@ -211,38 +211,6 @@ function outer_function(IntType valueA = IntType.max, IntType valueB):
 
 Note 1 (see [Example 7](#example-7)): Automatic template deduction will try `int` type first, as value `0` is an int literal. If `IntType` is `int`, this will succeed. If `IntType` is not `int`, conversion will have to happen, as the `#valid_if` attribute requires `AnotherIntType` to be the same as `IntType`, and `0` is deduced to be `int`. It will then attempt to convert the `0` `int` into `IntType` to put it into `AnotherIntType`, the same way `long i = 0;` would convert `0` into a `long` before putting it into `i`. As long as `0` can be converted into the destination type `IntType`, automatic template deduction will succeed. 
 
-<b><a name="example-8"> Example 8 </a></b>
-```c
-function return_two_values() -> int a, #discardable int b:
-    return(1, 0);
-
-function foo():
-{
-    // Capture the two return values
-    int a1, int b1 = return_two_values();
-
-    // Capture the two return values by name
-    int a2: a, int b2: b = return_two_values();
-
-    // Only capture the first value.
-    // This does not emit a warning as `b` is #discardable
-    int a3 = return_two_values();
-
-    // Only capture the 2nd value.
-    // This does not emit a warning as the return value is captured by name
-    int b3 : b = return_two_values();
-
-    // This emits a warning as `a` is not discardable
-    return_two_values();
-
-    int a4, b4;
-    a4: a, b4 = return_two_values();
-
-    if (return_two_values(): a == 1):
-        std::println("Individual values can be accessed after function call");
-};
-```
-
 <br>
 
 ## Attributes
@@ -250,6 +218,8 @@ function foo():
 The following attributes are available for functions:
 - <a name="discardable"><b> `#discardable`: </b></a>
     - The `#discardable` attribute is applied specifically to the return parameters, either as a whole or for each parameter individually. This attribute suppresses warnings if the return values are not captured during the function call.
+
+    <a name="example-8"> Example 8: </a>
     ```c
         function foo() -> #discardable int:
             return(1);
@@ -266,6 +236,8 @@ The following attributes are available for functions:
 - <a name="weak"><b> `#weak`: </b></a>
     - When the `weak` attribute is applied to a function, this means that a function of similar signature can completely overrite the `weak` function. The `weak` function then acts as a *default* implementation of the function, that can be overritten if desired.
     - An example of this are all the functions and classes of the Standard PascalScript Library, that are all marked `weak` to allow for default functionalities to be customized.
+
+    <a name="example-9"> Example 9: </a>
     ```c
     #weak
     public function foo():
@@ -295,6 +267,8 @@ The following attributes are available for functions:
 
 - <a name="default"><b> `#default`: </b></a>
     - In classes, some [methods have default implementations](#default-methods), that can be specified using the `default` attribute. Using the `default` attribute before a function signature means that no [*fnct_body_block*](#fnct_body_block) is given, and that the default behavior is instead desired. This is only a tool for verbosity.
+
+    <a name="example-10"> Example 10: </a>
     ```c
     // These two classes will behave the same
     public class Foo:
@@ -328,6 +302,8 @@ The following attributes are available for functions:
 
 - <a name="delete"><b> `#delete`: </b></a>
     - Similar to [#default](#default), the `delete` attributes applies to methods with a default implementation. The `delete` attribute tells the compiler not to have any implementation of the specific method.
+
+    <a name="example-11"> Example 11: </a>
     ```c
     public class Foo:
     {
@@ -368,6 +344,7 @@ The different functions access specifiers are:
 Function overloading allows two function with different input or output parameters to share the same name. The function which signature matches the call will be resolved and called.
 The `#overload` attribute on two functions sharing the same name is a warning tool that checks if there exists another function with a identical name (but different input / output parameters), and emits a warning if there is no function to overload.
 
+<a name="example-12"><b> Example 12: </b></a>
 ```c
 #overload
 function foo():                 // FOO 1
@@ -411,6 +388,7 @@ function main():
 ## Default parameter initializers
 Default parameter initializers can be added to any function parameters to give them a default value that will be inserted into them if a value is not provided instead.
 
+<a name="example-13"><b> Example 13: </b></a>
 ```c
 function foo(int a = 2, int b = 0) -> int:
     return a + b;
@@ -429,7 +407,88 @@ function main():
 ```
 
 ## Name-specified parameters
+In order to make code more verbose, or to skip some default parameters, parameter names can instead be used to target which parameter is accessed when passing arguments to a function.
+The parameter names needs to be inputted in order, for compilation and optimization reasons.
+
+<a name="example-14"><b> Example 14: </b></a>
+```c
+function addition(int a = 0, int b = 0) -> #discardable int:
+    return a + b;
+
+function foo():
+{
+    // Normal function call
+    addition(1, 1);
+
+    // Function call with all parameters name-specified
+    addition(a: 1, b: 1);
+
+    // Function call with parameter `b` name-specified, and parameter `a` not name-specified
+    addition(1, b: 1);
+
+    // Function call where the default values for `a` and `b` are used.
+    addition();
+
+    // Function call where the default value for `a` is used and `b` is given a value
+    addition(b: 1);
+
+    // Error: The parameter names need to match the order of the parameters in the function signature
+    /* addition(b: 1, a: 1); */
+};
+```
 
 ## TODO: Name-specified return values
+
+<b><a name="example-15"> Example 15 </a></b>
+```c
+function return_two_values() -> int a, #discardable int b:
+    return(1, 0);
+
+function foo():
+{
+    // Capture the two return values
+    int a1, int b1 = return_two_values();
+
+    // Capture the two return values by name
+    int a2: a, int b2: b = return_two_values();
+
+    // Only capture the first value.
+    // This does not emit a warning as `b` is #discardable
+    int a3 = return_two_values();
+
+    // Only capture the 2nd value.
+    // This does not emit a warning as the return value is captured by name
+    int b3 : b = return_two_values();
+
+    // This emits a warning as `a` is not discardable
+    return_two_values();
+
+    int a4, b4;
+    a4: a, b4 = return_two_values();
+
+    if (return_two_values(): a == 1):
+        std::println("Individual values can be accessed after function call");
+};
+```
+
+<a name="example-16"><b> Example 16: </b></a>
+```c
+function division_with_remainder(int den, int num) -> int result, int remainder:
+{
+  int res = den / num;
+  int rem = den % num;
+  return(res, rem);
+}
+
+
+function main():
+{
+  int res1: result = division_with_remainder(10, 3);
+
+  int rem1: remainder = division_with_remainder(10, 3);
+
+  int res2, int rem2 = division_with_remainder(10, 3);
+};
+```
+
 ## TODO: Variadic functions
-## TODO: Default methods
