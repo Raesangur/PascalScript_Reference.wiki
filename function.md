@@ -30,7 +30,7 @@ Functions are named objects that regroup a series of statements in a callable pa
     > <sup><sub>(optional)</sub></sup> `#valid_if`([*template_constraint*](#template_constraint) <sup><sub>(optional)</sub></sup>, [*template_constraint_message*](#template_constraint_message))
 
 - <b><a name="fnct_access_specifier"> fnct_access_specifier: </a></b>
-    - TODO: SEE ACCESS SPECIFIERS
+    - See [Access Specifiers](#access-specifiers)
     - One of:
         - `public`
         - `protected`
@@ -108,7 +108,7 @@ Functions are named objects that regroup a series of statements in a callable pa
 ### Examples
 <b><a name="example-1"> Example 1 </a></b>
 ```c
-public function addition(int a, int b) -> int:
+public function addition(int a, int b) -> int c:
     return(a + b);
 ```
 <b><a name="example-2"> Example 2 </a></b>
@@ -153,7 +153,7 @@ protected function division_with_remainder(int numerator, int denominator) -> in
 ```c
 // discardable attribute allows the return value to be discarded without warnings.
 // unused attribute allows the unusedValue variable to be unused without warnings.
-private function print_int(int valueToPrint, #unused int unusedValue = 0) -> #discardable int:
+private function print_int(int valueToPrint, #unused int unusedValue = 0) -> #discardable int l:
 {
     std::string value = valueToPrint.to_string();
     std::println(value);
@@ -210,6 +210,38 @@ function outer_function(IntType valueA = IntType.max, IntType valueB):
 ```
 
 Note 1 (see [Example 7](#example-7)): Automatic template deduction will try `int` type first, as value `0` is an int literal. If `IntType` is `int`, this will succeed. If `IntType` is not `int`, conversion will have to happen, as the `#valid_if` attribute requires `AnotherIntType` to be the same as `IntType`, and `0` is deduced to be `int`. It will then attempt to convert the `0` `int` into `IntType` to put it into `AnotherIntType`, the same way `long i = 0;` would convert `0` into a `long` before putting it into `i`. As long as `0` can be converted into the destination type `IntType`, automatic template deduction will succeed. 
+
+<b><a name="example-8"> Example 8 </a></b>
+```c
+function return_two_values() -> int a, #discardable int b:
+    return(1, 0);
+
+function foo():
+{
+    // Capture the two return values
+    int a1, int b1 = return_two_values();
+
+    // Capture the two return values by name
+    int a2: a, int b2: b = return_two_values();
+
+    // Only capture the first value.
+    // This does not emit a warning as `b` is #discardable
+    int a3 = return_two_values();
+
+    // Only capture the 2nd value.
+    // This does not emit a warning as the return value is captured by name
+    int b3 : b = return_two_values();
+
+    // This emits a warning as `a` is not discardable
+    return_two_values();
+
+    int a4, b4;
+    a4: a, b4 = return_two_values();
+
+    if (return_two_values(): a == 1):
+        std::println("Individual values can be accessed after function call");
+};
+```
 
 <br>
 
@@ -396,7 +428,8 @@ function main():
 };
 ```
 
-## TODO: Name-specified parameters
+## Name-specified parameters
+
 ## TODO: Name-specified return values
 ## TODO: Variadic functions
 ## TODO: Default methods
