@@ -4,16 +4,16 @@
 
 - <b><a name="loop_statement"> loop_statement: </a><b>
     > <sup><sub>(optional)</sub></sup> [*loop_attributes*](#loop_attributes)
-    > `loop`(<sup><sub>(optional)</sub></sup> [*loop_init_statement*](#loop_init_statement); [*loop_condition*](#loop_condition); <sup><sub>(optional)</sub></sup> [*loop_iteration_expression*](#loop_iteration_expression)) [*loop_block*](#loop_block)
+    > `loop`(<sup><sub>(optional)</sub></sup> [*loop_init_statement*](#loop_init_statement); [*loop_condition*](#loop_condition); <sup><sub>(optional)</sub></sup> [*loop_iteration_expression*](#loop_iteration_expression)): [*loop_block*](#loop_block)
     - or 
     > <sup><sub>(optional)</sub></sup> [*loop_attributes*](#loop_attributes)
-    > `loop`(<sup><sub>(optional)</sub></sup> [*loop_init_statement*](#loop_init_statement); [*ranged_loop_declaration*](#ranged_loop_declaration) `in` [*loop_expression*](loop_expression)) [*loop_block*](#loop_block)
+    > `loop`(<sup><sub>(optional)</sub></sup> [*loop_init_statement*](#loop_init_statement); [*ranged_loop_declaration*](#ranged_loop_declaration) `in` [*loop_expression*](loop_expression)): [*loop_block*](#loop_block)
 
 <br>
 
 - <b><a name="do_loop_statement"> do_loop_statement: </a></b>
     > <sup><sub>(optional)</sub></sup> [*loop_attributes*](#loop_attributes)
-	> `do loop`(<sup><sub>(optional)</sub></sup> [*loop_init_statement*](#loop_init_statement); [*loop_condition*](#loop_condition); <sup><sub>(optional)</sub></sup> [*loop_iteration_expression*](#loop_iteration_expression)) [*loop_block*](#loop_block)
+	> `do loop`(<sup><sub>(optional)</sub></sup> [*loop_init_statement*](#loop_init_statement); [*loop_condition*](#loop_condition); <sup><sub>(optional)</sub></sup> [*loop_iteration_expression*](#loop_iteration_expression)): [*loop_block*](#loop_block)
 
 <br>
 
@@ -47,7 +47,7 @@
 
 - <b><a name="loop_block"> loop_block: </a></b>
     > {
-    > &nbsp;&nbsp;&nbsp;&nbsp;<sup><sub>(0 ... n)</sub></sup> statement
+    > &nbsp;&nbsp;&nbsp;&nbsp;<sup><sub>(0 ... n)</sub></sup> statements
     > };
     
 <br>
@@ -74,36 +74,36 @@
 
 ### Example
 ```c
-loop(int i = 0; i < 6; i++) // Regular C-style for loop
+loop(int i = 0; i < 6; i++): // Regular C-style for loop
     std::println(i);
 ```
 ```c
-loop(int i in [0 ... 9])     // Ranged-based loop
+loop(int i in [0 ... 9]):     // Ranged-based loop
 {
     std::println(i);
 
-    if(loop.index == 5)
+    if(loop.index == 5):
         break;
 };
 ```
 ```c
 int i = 6;
-loop(i)              // Loop with only condition filled in
+loop(i):             // Loop with only condition filled in
     std::println(6 - i--);
 ``` 
 ```c
 loop(int[] array = [0 ... 9],    // Two initialized values & two iteration expressions
     int* ptr = array.begin();
-    ptr < array.end(); *ptr = 0, ptr++)
+    ptr < array.end(); *ptr = 0, ptr++):
 {
     std::println(*ptr);
 
-    if(loop.index == 5)
+    if(loop.index == 5):
         break;
 };
 ```
 ```c
-do loop(int i = 0; i < 5; i++)
+do loop(int i = 0; i < 5; i++):
 	std::println(i);
 ```
 All output:
@@ -128,7 +128,7 @@ These ranged-based `loop` loops need the iterating object to have the `begin()` 
 These range-based `loop` loops will simply expand in a regular `loop` loop, where syntax (1) is equivalent to syntax (2).
 ```c
 // Syntax (1)
-loop(int i in [0 ... 9])
+loop(int i in [0 ... 9]):
 {
     std::println(i);
 };
@@ -139,7 +139,7 @@ loop(int i in [0 ... 9])
 loop(int[] expression = [0 ... 9],
     int* it = expression.begin();
     it < expression.end();
-    ++it)    // If ++operator() is not available for iterator type, will try with operator++()
+    ++it):   // If ++operator() is not available for iterator type, will try with operator++()
 {
     int i = *it;
     // ranged-based loop statements begin here:
@@ -161,7 +161,7 @@ For other loops, there are two possibilities:
 // EXAMPLE (1)
 // Syntax (1)
 std::println("EXAMPLE 1 - Syntax 1");
-loop(int i in [0 ... 5])
+loop(int i in [0 ... 5]):
 {
     std::print(loop.index + i);
 };
@@ -170,7 +170,7 @@ std::println("EXAMPLE 1 - Syntax 2");
 loop(int[] expression = [0 ... 5],
     int* begin = expression.begin(),
     int* it = begin;
-    it < expression.end(); ++it)
+    it < expression.end(); ++it):
 {
     int i = *it;
     std::print((it - begin) + i);       // loop.index is simply substituted
@@ -179,18 +179,18 @@ loop(int[] expression = [0 ... 5],
 // EXAMPLE (2)
 // Syntax (1)
 std::println("\nEXAMPLE 2 - Syntax 1");
-loop(int i = 5; i < 10; i++)
+loop(int i = 5; i < 10; i++):
     std::print(i - loop.index);
 
 // Syntax (2) <- Will be generated from Syntax (1)
 std::println("EXAMPLE 2 - Syntax 2");
-loop(int begin = 5, int i = 5; i < 10; i++)
+loop(int begin = 5, int i = 5; i < 10; i++):
     std::print(i - (i - begin));
 
 // EXAMPLE (3)
 // Syntax (1)
 std::println("\nEXAMPLE 3 - Syntax 1");
-loop(int i = 0; i < 5; i++)
+loop(int i = 0; i < 5; i++):
 {
     std::print(i + loop.index);
     
@@ -201,7 +201,7 @@ loop(int i = 0; i < 5; i++)
 // Syntax (2) <- Will be generated from Syntax (1)
 // loop indexing variable and modified during execution, a standalone index will be generated
 std::println("EXAMPLE 3 - Syntax 2");
-loop(int index = 0, int i = 0; i < 5; index++, i++)
+loop(int index = 0, int i = 0; i < 5; index++, i++):
 {
     std::print(i + index);
 
@@ -232,7 +232,7 @@ Adding the `#infinite` attribute suppresses the warning and can allow for better
 If the loop's condition doesn't evaluate to `true` but the `#infinite` attribute is present, a warning will also be emitted.
 ```c
 #infinite
-loop(true)                          // Would generally emit a warning
+loop(true):                         // Would emit warning without the #infinite attribute
     std::println("Good morning");
 ```
 
