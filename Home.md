@@ -2,9 +2,11 @@ Programming language strongly inspired from C++, with features from other langua
 
 # Reference
 
-## [Keywords](https://github.com/Raesangur/PascalScript_Ideas/wiki/keywords)
+## [Keywords](https://github.com/Raesangur/PascalScript_Reference/wiki/keywords)
 ## Structures
-### [functions](https://github.com/Raesangur/PascalScript_Ideas/wiki/function)
-### [`loop` statement](https://github.com/Raesangur/PascalScript_Ideas/wiki/loop-statement)
-### [`switch` statement](https://github.com/Raesangur/PascalScript_Ideas/wiki/switch-statement)
+### [functions](https://github.com/Raesangur/PascalScript_Reference/wiki/function)
+### [`loop` statement](https://github.com/Raesangur/PascalScript_Reference/wiki/loop-statement)
+### [`switch` statement](https://github.com/Raesangur/PascalScript_Reference/wiki/switch-statement)
 ## Standard PascalScript Library
+<br>
+## [Examples](https://www.github.com/Raesangur/PascalScript_Reference/wiki/Examples)
