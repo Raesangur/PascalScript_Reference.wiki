@@ -4,7 +4,7 @@
     <summary> Detailed Syntax </summary>
 
 - <a name="switch_statement"><b> switch_statement: </a></b>
-    > `switch`([*switchee*](#switchee); <sup><sub>(optional)</sub></sup> [*switch_epsilon*](#switch_epsilon) <sup><sub>(or)</sub></sup> [*switch_hash_function*](#switch_hash_function)) [*switch_block*](#switch_block)
+    > `switch`([*switchee*](#switchee); <sup><sub>(optional)</sub></sup> [*switch_epsilon*](#switch_epsilon) <sup><sub>(or)</sub></sup> [*switch_hash_function*](#switch_hash_function)): [*switch_block*](#switch_block)
 
 <br>
 
@@ -45,7 +45,7 @@
 <br>
 
 - <a name="case_statement"><b> case_statement: </a></b>
-    > `case`([*case_value*](#case_value)) <sup><sub>(optional)</sub></sup> [*case_attribute*](#case_attribute) [*case_block*](#case_block) 
+    > <sup><sub>(optional)</sub></sup> [*case_attribute*](#case_attribute) `case`([*case_value*](#case_value)): [*case_block*](#case_block) 
     
 <br>
 
@@ -58,7 +58,7 @@
 <br>
 
 - <a name="case_type_statement"><b> case_type_statement: </a></b>
-    >`case`(`instanceof`([*case_type_value*](#case_type_value))) <sup><sub>(optional)</sub></sup> [*case_attribute*](#case_attribute) [*case_block*](#case_block)
+    > <sup><sub>(optional)</sub></sup> [*case_attribute*](#case_attribute) `case`(`instanceof`([*case_type_value*](#case_type_value))): [*case_block*](#case_block)
         
 <br>
 
@@ -88,18 +88,20 @@
 
 ### Example:
 ```c
-switch(uint var = 0)
+switch(uint var = 0):
 {
-    case(0)
+    case(0):
     {
         std::println("Value was 0");
         continue;
     };
-    case(1)
+    case(1):
         std::println("Value below 2");
-    case(2 ... 9) #likely
+    
+    #likely
+    case(2 ... 9):
         std::println("Range-case value");
-    case(default)
+    case(default):
         std::println("Default value");
 };
 ```
@@ -150,17 +152,17 @@ Switch cases can switch on floating-point numbers. An ε must then be provided a
 float var = 3.141592;
 switch(var)     // ε omited, float.epsilon used.
 {
-    case(std::sqrt(2))
+    case(std::sqrt(2)):
         std::println("irrational √2");
-    case(std::phi)
+    case(std::phi):
         std::println("irrational golden number");
-    case(std::e)
+    case(std::e):
         std::println("irrational e");
-    case(std::pi)
+    case(std::pi):
         std::println("irrational π");
-    case(default) 
+    case(default):
         std::println("Not in supported irrational list");
-    case(error)
+    case(error):
         std::println("Error while parsing number");
 };
 ```
@@ -178,18 +180,18 @@ A hash function must then be provided as 2nd argument to the `switch` keyword. (
 std::string var = "Good morning";
 switch(var /*; std::hash */)    // std::hash used by default
 {
-    case("Hello World")     // Conversion from const char* to std::string
+    case("Hello World"):                // Conversion from const char* to std::string
         std::print("Message was Hello World");
-    case(std::wstring("Good morning"))  // Conversion from std::wstring to std::string
+    case(std::wstring("Good morning")): // Conversion from std::wstring to std::string
         std::print("Message was good morning");
-    case(1)             // Conversion from integer 1 to string "1"
+    case(1):                            // Conversion from integer 1 to string "1"
         std::print("Message was 1");    
-    case(null)          // Uses std::hash(null)
+    case(null):                         // Uses std::hash(null)
         std::print("No message");
 
-    /* case(std::file{"dest.txt"}) */   // Compile-time error, impossible to convert a std::file into a std::string at compile-time.
-    /* case("Good morning") */      // Compile-time error, identical hash in two cases
-    case(default)           // Covers the error case
+    /* case(std::file{"dest.txt"}): */  // Compile-time error, impossible to convert a std::file into a std::string at compile-time.
+    /* case("Good morning"): */         // Compile-time error, identical hash in two cases
+    case(default):                      // Covers the error case
         std::print("No message or error parsing message");
 };
 ```
@@ -204,11 +206,11 @@ Type checking cases and value checking cases cannot be mixed in the same switch 
 Vehicle* myTruck = new Truck();
 switch(myTruck)
 {
-    case(instanceof(Bicycle))
+    case(instanceof(Bicycle)):
         continue;
-    case(instanceof(Truck))
+    case(instanceof(Truck)):
         std::println("Land vehicle");
-    case(instanceof(Boat))
+    case(instanceof(Boat)):
         std::println("Sea vehicle");
 };
 ```
