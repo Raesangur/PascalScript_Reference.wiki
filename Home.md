@@ -9,4 +9,4 @@ Programming language strongly inspired from C++, with features from other langua
 ### [`switch` statement](https://github.com/Raesangur/PascalScript_Reference/wiki/switch-statement)
 ## Standard PascalScript Library
 <br>
-## [Examples](https://www.github.com/Raesangur/PascalScript_Reference/wiki/examples)
+## [Examples](https://github.com/Raesangur/PascalScript_Reference/wiki/examples)
