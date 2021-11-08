@@ -3,7 +3,7 @@ This page presents a few simple algorithms in PascalScript as a reference.
 ## Hello World
 ### Basic Hello World
 ```c
-include io: println;
+include std::io: println;
 
 function main():
     std::println("Hello World");
@@ -11,13 +11,12 @@ function main():
 
 ### Hello World with User Input
 ```c
-include io: println, readln;
-include string;
+include std::io: println, readln;
 
 function main():
 {
     // Capture user input until a newline is entered
-    std::string name = readln();
+    string name = readln();
 
     // Append the inputted string to "Hello " and prints the resulting string.
     std::println("Hello " + name);
@@ -26,22 +25,21 @@ function main():
 
 ## Reading from a file and writing into another file
 ```c
-include io: file;
-include string;
+include std::io: file;
 
 function main():
 {
     // Some basic file names
-    const std::string srcFilename  = "source.txt";
-    const std::string destFilename = "destination.txt";
+    const string srcFilename  = "source.txt";
+    const string destFilename = "destination.txt";
 
     // Open the source file in read mode and create a destination file.
     // If the destination file already exist, overwrite it.
-    std::file srcFile  = std::file.open_read(srcFilename);
-    std::file destFile = std::file.create(destFilename);
+    std::file srcFile  = std::file::open_read(srcFilename);
+    std::file destFile = std::file::create(destFilename);
 
     // Read all content from the file and store it in a string
-    std::string fileContent = srcFile.read_all();
+    string fileContent = srcFile.read_all();
 
     // Write all content in the newly created file
     destFile.write(fileContent);
@@ -53,7 +51,7 @@ function main():
 
 ## FizzBuzz
 ```c
-include io: println;
+include std::io: println;
 
 function main():
 {
@@ -78,7 +76,7 @@ function main():
 
 ## Fibonacci Sequence
 ```c
-include io: println;
+include std::io : println;
 
 function main():
 {
@@ -101,6 +99,20 @@ function main():
 ```
 
 ## Dot product of two arrays
+### With the standard library
+```c
+import std::math : dot_product;
+
+function main() -> int:
+{
+    // Two same-length input arrays
+     const int[] array1 = [-5, 3, 1];
+     const int[] array2 = [-1, -2, -4];
+
+     return std::dot_product(array1, array2);
+};
+```
+
 ### With a regular iterating loop
 ```c
 function main() -> int:
@@ -147,5 +159,40 @@ function main() -> int:
     return sum;
 
     // The lambda function automatically captures `sum` by reference.
+};
+```
+
+## GCD of an array
+```c
+include std::math : gcd;
+
+function main() -> int:
+{
+    // Creating the input array
+    const int[] array = [27, 9, 13, 65535];
+
+    // The gcd function from the standard library can take a container and will
+    // calculate the greatest common diviser of all the elements in the array.
+    return std::gcd(array);
+};
+```
+
+## Find the missing element in an array
+```c
+function main() -> int:
+{
+    int[] array = [8, 7, 3, 4, 1, 2, 6, 9];     // 1 is missing
+
+    int x1 = array[0];
+    int x2 = 1;
+
+    for(int i = 1; i < array.length()):
+    {
+        x1 ^= array[i];
+        x2 ^= ++i;
+    };
+    x2 ^= array.length() + 1;
+
+    return(x1 ^ x2);
 };
 ```
