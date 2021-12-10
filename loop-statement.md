@@ -235,6 +235,12 @@ If the loop's condition doesn't evaluate to `true` but the `#infinite` attribute
 loop(true):                         // Would emit warning without the #infinite attribute
     std::println("Good morning");
 ```
+an `#infinite` loop can also be written shorthand like this:
+```c
+#infinite
+loop():                             // Would not compile due to missing expression without the #infinite attribute
+    std::println("Good morning");
+```
 
 ### `#parallel(threads)`
 The `#parallel` attribute is an optimization hint to run the loop in parallel on as many threads as specified if possible, modulo the numbers of iterations (if known at compile-time). Leaving this field empty (with or without parentheses) will take as many threads as recommended for the targeted platform.
