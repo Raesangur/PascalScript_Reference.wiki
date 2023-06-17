@@ -133,7 +133,7 @@ fn dot_product_iterating_loop(const int[]& array1, const int[]& array2) -> int:
 
     int sum = 0;
     // Multiply each of the corresponding elements together
-    for(int i = 0; i < array1.length(); i++):
+    loop(int i = 0; i < array1.length(); i++):
         sum += array1[i] * array2[i];
 
     return sum;
