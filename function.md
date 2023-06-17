@@ -13,11 +13,9 @@ Functions are named objects that regroup a series of statements in a callable pa
     - See [Function Attributes](#attributes).
     - Any of:
         - `#discardable`
-        - `#throws`
         - `#weak`
         - `#default`
         - `#delete`
-        - `#overload`
         - `#override`
         - `#virtual`
         - `#inline`
@@ -221,7 +219,8 @@ The following attributes are available for functions:
             return 1;
         }
 
-        fn bar() -> #discardable (int, int):
+        #discardable
+        fn bar() -> int, int:
         {
             return 2, 3;
         }
