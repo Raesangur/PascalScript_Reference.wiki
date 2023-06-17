@@ -110,10 +110,10 @@ fn addition(int a, int b) -> int:
 ```
 <b><a name="example-2"> Example 2 </a></b>
 ```c
-#overload    // warns if this function is not overloading another function with the same name
+// This variadic function can take an infinite amount of parameters
 fn addition(int... manyParameters) -> int sum:
 {
-    std.io.println(manyParameters.count);
+    std.io.println(manyParameters.count());
     std.io.println("Starts with: " + manyParameters[0]);
     std.io.println("Ends with: " + manyParameters[-1]);
 
@@ -209,59 +209,75 @@ Note 1 (see [Example 7](#example-7)): Automatic template deduction will try `int
 <br>
 
 ## Attributes
-[Attributes](https://github.com/Raesangur/PascalScript_Ideas/wiki/attribute) can be added to the front of a function, preceded by a `#` operator, to add extra information to the function, either for compilation optimization, for warning supression (or to add warnings), or to add some features to the function.
+[Attributes](https://github.com/Raesangur/PascalScript_Ideas/wiki/attribute) can be added to a function, preceded by a `#` operator, to add extra information to the function, either for compilation optimization, for warning supression (or to add warnings), or to add some features to the function.
 The following attributes are available for functions:
 - <a name="discardable"><b> `#discardable`: </b></a>
     - The `#discardable` attribute is applied specifically to the return parameters, either as a whole or for each parameter individually. This attribute suppresses warnings if the return values are not captured during the function call.
 
     <a name="example-8"> Example 8: </a>
     ```c
-        function foo() -> #discardable int:
-            return(1);
-
-        function bar() -> #discardable (int, int):
-            return(2, 3);
-
-        function baz() -> int, #discardable int:
+        fn foo() -> #discardable int:
         {
-            return(4, 5);
-        };
+            return 1;
+        }
+
+        fn bar() -> #discardable (int, int):
+        {
+            return 2, 3;
+        }
+
+        fn baz() -> int, #discardable int:
+        {
+            return 4, 5;
+        }
     ```
 
 - <a name="weak"><b> `#weak`: </b></a>
-    - When the `weak` attribute is applied to a function, this means that a function of similar signature can completely overrite the `weak` function. The `weak` function then acts as a *default* implementation of the function, that can be overritten if desired.
-    - An example of this are all the functions and classes of the Standard PascalScript Library, that are all marked `weak` to allow for default functionalities to be customized.
+    - When the `#weak` attribute is applied to a function, this means that a function of similar signature can completely overwrite the `weak` function. The `weak` function then acts as a *default* implementation of the function, that can be overwritten if desired.
+    - An example of this are all the functions and classes of the Standard PascalScript Library, that are all marked `#weak` to allow for default functionalities to be customized and extended.
+    - The `super` keyword can be used within an overwriting function to call the `weak` function
 
     <a name="example-9"> Example 9: </a>
     ```c
-    #weak
-    public function foo():
-        println("Default foo");
+        #weak
+        public fn foo():
+        {
+            io.println("Default foo");
+        }
 
-    #weak
-    public function foo(int a):
-        printlb("Default foo with parameter");
+        #weak
+        public fn foo(int a):
+        {
+            io.println("Default foo with parameter");
+        }
 
-    public function foo():
-        println("Good morning");
+        public fn foo():
+        {
+            io.println("Good morning");
+        }
 
-    //Error, name conflict between overloaded function foo (with good morning) and foo (with good evening)
-    /* public function foo():
-        printlb("Good evening");
-    */
+        // Error: name conflict between overloaded function foo (with good morning) and foo (with good evening)
+        /* public fn foo():
+           {
+               io.println("Good evening");
+               super.foo();
+           }
+        */
 
-    public function bar():
-    {
-        foo();
-        foo(0);
-    };
+        public fn bar():
+        {
+            foo();
+            foo(0);
+        }
     ```
     Output:
     > Good morning
+
     > Default foo with parameters
 
 - <a name="default"><b> `#default`: </b></a>
     - In classes, some [methods have default implementations](#default-methods), that can be specified using the `default` attribute. Using the `default` attribute before a function signature means that no [*fnct_body_block*](#fnct_body_block) is given, and that the default behavior is instead desired. This is only a tool for verbosity.
+    - In addition, a `default` constructor with named parameters matching member properties names and types will attempt to initialize the member properties.
 
     <a name="example-10"> Example 10: </a>
     ```c
@@ -275,11 +291,11 @@ The following attributes are available for functions:
 
         #default
         operator==();
-    };
+    }
     public class Bar:
     {
         int a = 0;
-    };
+    }
     ```
     ```c
     public class Baz:
@@ -292,11 +308,22 @@ The following attributes are available for functions:
         {
             a = 1;
         }; */
-    };
+    }
+    ```
+    ```c
+    public class Qux:
+    {
+        int a;
+
+        // This default constructor will initialize member property a with the content of parameter a
+        #default
+        constructor(int a);
+    }
     ```
 
 - <a name="delete"><b> `#delete`: </b></a>
     - Similar to [#default](#default), the `delete` attributes applies to methods with a default implementation. The `delete` attribute tells the compiler not to have any implementation of the specific method.
+    - This attribute could be used to ensure no copy constructor is created, or to forbid move operations of an object.
 
     <a name="example-11"> Example 11: </a>
     ```c
@@ -304,14 +331,13 @@ The following attributes are available for functions:
     {
         int a = 0;
 
+        // This class' constructor cannot be invoked with no arguments
         #delete constructor();
 
         constructor(int val):
             a = val;
     };
     ```
-
-- <a name="overload"><b> `#overload`: </b></a>
 
 - <a name="override"><b> `#override`: </b></a>
 
@@ -325,7 +351,7 @@ The following attributes are available for functions:
 - <a name="interrupt"><b> `#interrupt`: </b></a>
     - The `#interrupt` attribute is used for interrupt functions that may be called from outside of the program execution flow and interrupt it.
     - The compiler will generate function entry and exit to preserve the current state of the program at the entry and exit of the specified function.
-    - The compiler will check globals accessed in the function to make sure these are not wrongfully optimized (removing the need of the `volatile` keyword).
+    - The compiler will check global-scoped objects accessed in the function to make sure these are not wrongfully optimized (removing the need of the `volatile` keyword).
 
 
 ## Access Specifiers
@@ -336,48 +362,36 @@ The different functions access specifiers are:
     - `private`: The function is only visible in the same module.
 
 ## Function Overloading
-Function overloading allows two function with different input or output parameters to share the same name. The function which signature matches the call will be resolved and called.
-The `#overload` attribute on two functions sharing the same name is a warning tool that checks if there exists another function with a identical name (but different input / output parameters), and emits a warning if there is no function to overload.
+Function overloading allows two function with different input or output parameters to share the same name. The function which signature matches the call will be resolved and called. 
+Return parameters can be used to distinguish function signatures, unless the return parameters has the `#discardable` attribute. A `#discardable` function return parameter is considered missing for the intent of overload differentiation.
 
 <a name="example-12"><b> Example 12: </b></a>
 ```c
-#overload
-function foo():                 // FOO 1
+fn foo():                 // FOO 1
     return;
 
-#overload
-function foo(int):              // FOO 2
+fn foo(int):              // FOO 2
     return;
 
-#overload
-function foo() -> int:          // FOO 3
+fn foo() -> int:          // FOO 3
     return;
 
-// This will emit a warning as there are no other functions with the name `fo`
-#overload
-function fo(int) -> int:        // FO 1
+fn foo(int) -> int:       // FOO 4
     return;
 
-// Without the #overload attribute, a warning is never emitted
-function foo(int) -> int:       // FOO 4
+fn foo(std::string):      // FOO 5
     return;
 
-function fo():                  // FO 2
+fn foo() -> std::string:  // FOO 6
     return;
 
-function foo(std::string):      // FOO 5
-    return;
-
-function foo() -> std::string:  // FOO 6
-    return;
-
-function main():
+fn main():
 {
     foo();                  // Calls FOO 1
     foo(0);                 // Calls FOO 2
     int a = foo();          // Calls FOO 3
     std::string b = foo();  // Calls FOO 6
-};
+}
 ```
 
 ## Default parameter initializers
@@ -385,32 +399,34 @@ Default parameter initializers can be added to any function parameters to give t
 
 <a name="example-13"><b> Example 13: </b></a>
 ```c
-function foo(int a = 2, int b = 0) -> int:
+fn foo(int a = 2, int b = 0) -> int:
     return a + b;
 
-function bar(int a = 0, int b) -> int:
+fn bar(int a = 0, int b) -> int:
     return a + b;
 
 
-function main():
+fn main():
 {
-    std::println(foo());    // Prints 2
-    std::println(bar(b: 3));// Prints 3
-    std::println(foo(1, 2));// Prints 3
-    std::println(foo(0));   // Prints 0
-};
+    io.println(foo());        // Prints 2
+    io.println(bar(b: 3));    // Prints 3
+    io.println(foo(1, 2));    // Prints 3
+    io.println(foo(0));       // Prints 0
+}
 ```
 
 ## Name-specified parameters
 In order to make code more verbose, or to skip some default parameters, parameter names can instead be used to target which parameter is accessed when passing arguments to a function.
-The parameter names needs to be inputted in order, for compilation and optimization reasons.
+The parameter names needs to be inputted in order.
 
 <a name="example-14"><b> Example 14: </b></a>
 ```c
-function addition(int a = 0, int b = 0) -> #discardable int:
+fn addition(int a = 0, int b = 0) -> #discardable int:
+{
     return a + b;
+}
 
-function foo():
+fn main():
 {
     // Normal function call
     addition(1, 1);
@@ -429,17 +445,19 @@ function foo():
 
     // Error: The parameter names need to match the order of the parameters in the function signature
     /* addition(b: 1, a: 1); */
-};
+}
 ```
 
-## TODO: Name-specified return values
+## Name-specified return parameters
+TODO: Write text here
+When capturing a return parameter by name, the variable into which the return parameter was copied or moved will never emit an `unused` warning.
 
 <b><a name="example-15"> Example 15 </a></b>
 ```c
-function return_two_values() -> int a, #discardable int b:
-    return(1, 0);
+fn return_two_values() -> int a, #discardable int b:
+    return 1, 0;
 
-function foo():
+fn main():
 {
     // Capture the two return values
     int a1, int b1 = return_two_values();
@@ -447,43 +465,44 @@ function foo():
     // Capture the two return values by name
     int a2: a, int b2: b = return_two_values();
 
+    // This emits a warning as `a` is not discardable
+    return_two_values();
+
     // Only capture the first value.
-    // This does not emit a warning as `b` is #discardable
+    // This does not emit a discard warning as `b` is #discardable
+    // This will however emit an unused warning as `a3` is never used elsewhere in the function and doesn't capture the return value by name
     int a3 = return_two_values();
 
     // Only capture the 2nd value.
-    // This does not emit a warning as the return value is captured by name
-    int b3 : b = return_two_values();
-
     // This emits a warning as `a` is not discardable
-    return_two_values();
+    int b3 : b = return_two_values();
 
     int a4, b4;
     a4: a, b4 = return_two_values();
 
     if (return_two_values(): a == 1):
-        std::println("Individual values can be accessed after function call");
+        io.println("Individual values can be accessed after function call");
 };
 ```
 
 <a name="example-16"><b> Example 16: </b></a>
 ```c
-function division_with_remainder(int den, int num) -> int result, int remainder:
+fn division_with_remainder(int den, int num) -> int result, int remainder:
 {
   int res = den / num;
   int rem = den % num;
-  return(res, rem);
+  return res, rem;
 }
 
 
-function main():
+fn main():
 {
   int res1: result = division_with_remainder(10, 3);
 
   int rem1: remainder = division_with_remainder(10, 3);
 
   int res2, int rem2 = division_with_remainder(10, 3);
-};
+}
 ```
 
 ## TODO: Variadic functions
