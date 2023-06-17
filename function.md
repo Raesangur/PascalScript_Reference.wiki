@@ -48,8 +48,7 @@ Functions are named objects that regroup a series of statements in a callable pa
 - <b><a name="fnct_return_decl"> fnct_return_decl: </a></b>
     - Zero or more comma-separated return types declarators. If the function does not return a value, this field can be empty.
     - This field, if not empty, is preceded by the `->` operator and followed by a `:`.
-    > <sup><sub>(0 ... n)</sub></sup> type, (last `,` omitted)
-
+    > <sup><sub>(0 ... n)</sub></sup> type <sup><sub>(optional)</sub></sup> [*return_parameter_name*](#return_parameter_name), (last `,` omitted)
 
 - <b><a name="template_parameter_list"> template_parameter_list: </a></b>
     - One or more comma-separated list of named [*template_parameter*](#template parameter) declarators.
@@ -72,6 +71,9 @@ Functions are named objects that regroup a series of statements in a callable pa
     - A type-specific [*template_parameter*](#template_parameter)
 
 - <b><a name="fnct_parameter_name"> fnct_parameter_name:
+    - Variable name declarator.
+
+- <b><a name="return_parameter_name"> return_parameter_name:
     - Variable name declarator.
 
 - <b><a name="fnct_parameter_initializer"> fnct_parameter_initializer: </a></b>
@@ -109,7 +111,7 @@ fn addition(int a, int b) -> int:
 <b><a name="example-2"> Example 2 </a></b>
 ```c
 #overload    // warns if this function is not overloading another function with the same name
-fn addition(int... manyParameters) -> int:
+fn addition(int... manyParameters) -> int sum:
 {
     std.io.println(manyParameters.count);
     std.io.println("Starts with: " + manyParameters[0]);
@@ -134,7 +136,7 @@ fn addition(T a, T b) -> T:
 <b><a name="example-4"> Example 4 </a></b>
 ```c
 // a protected function is visible in the same module and all submodules
-protected fn division_with_remainder(int numerator, int denominator) -> int, int:
+protected fn division_with_remainder(int numerator, int denominator) -> int res, int:
 {
     // Division by 0 is defined behavior, returns int.max()
     // Modulo by 0 is defined behavior, returns 0
