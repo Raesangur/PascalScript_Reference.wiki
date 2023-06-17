@@ -6,8 +6,8 @@ Functions are named objects that regroup a series of statements in a callable pa
 - <b><a name="function_statement"> function_statement: </a></b>
     > <sup><sub>(optional)</sub></sup> [*fnct_attributes*](#fnct_attributes) <br>
     > <sup><sub>(optional)</sub></sup> [*fnct_template_decl*](#fnct_template_decl) <br>
-    > <sup><sub>(optional)</sub></sup> [*fnct_access_specifiers*](#fnct_access_specifiers) `function` [*fnct_name*](#fnct_name) (<sup><sub>(optional)</sub></sup> [*parameter_list*](#parameter_list)) <sup><sub>(optional)</sub></sup> -> [*fnct_return_decl*](#fnct_return_decl)<br>:
-    > [*fnct_body_block*](#fnct_body_block)
+    > <sup><sub>(optional)</sub></sup> [*fnct_access_specifiers*](#fnct_access_specifiers) `fn` [*fnct_name*](#fnct_name) (<sup><sub>(optional)</sub></sup> [*parameter_list*](#parameter_list)) <sup><sub>(optional)</sub></sup> -> [*fnct_return_decl*](#fnct_return_decl)<br>:
+    > *statement*
 
 - <b><a name="fnct_attributes"> fnct_attributes: </a></b>
     - See [Function Attributes](#attributes).
@@ -50,18 +50,12 @@ Functions are named objects that regroup a series of statements in a callable pa
     - This field, if not empty, is preceded by the `->` operator and followed by a `:`.
     > <sup><sub>(0 ... n)</sub></sup> type, (last `,` omitted)
 
-- <b><a name="fnct_body_block"> fnct_body_block: </a></b>
-    - Block of several instructions to be executed on function call.
-    ```c
-    {
-        // Statements...
-    };
-    ```
-
 
 - <b><a name="template_parameter_list"> template_parameter_list: </a></b>
-    - One or more comma-separated list of named template parameter declarators.
-    - Each template parameter can take one of the two following syntax, as either a type-specific template parameter or value-specific template parameter:
+    - One or more comma-separated list of named [*template_parameter*](#template parameter) declarators.
+
+- <b><a name="template parameter"> template parameter: </a></b>
+    - A template parameter can be either a type-specific template parameter, or a value-specific template parameter:
         > `type` [*template_parameter_name*](#template_parameter_name) <sup><sub>(optional)</sub></sup> = [*template_parameter_initializer*](#template_parameter_initializer)
         - OR
         > type [*template_parameter_name*](#template_parameter_name) <sup><sub>(optional)</sub></sup> = [*template_parameter_initializer*](#template_parameter_initializer)
@@ -75,6 +69,7 @@ Functions are named objects that regroup a series of statements in a callable pa
 
 - <b><a name="fnct_parameter_attribute"> fnct_parameter_attribute: </a></b>
     - Any variable [attribute](https://github.com/Raesangur/PascalScript_Ideas/wiki/attribute).
+    - A type-specific [*template_parameter*](#template_parameter)
 
 - <b><a name="fnct_parameter_name"> fnct_parameter_name:
     - Variable name declarator.
@@ -84,7 +79,7 @@ Functions are named objects that regroup a series of statements in a callable pa
     - See [Default parameter initializers](#default-parameter-initializers)
     - Valid if the value is of the same type as the parameter
     ```c
-    typeof(fnct_parameter_name) == typeof(fnct_parameter_initializer)
+    fnct_parameter_name.type() == fnct_parameter_initializer.type()
     ```
 
 - <b><a name="template_parameter_name"> template_parameter_name: </a></b>
@@ -94,11 +89,11 @@ Functions are named objects that regroup a series of statements in a callable pa
     - A default value or type to be assigned to [*template_parameter_name*](#template_parameter_name) if none is provided.
     - If the associated [*template_parameter_name*](#template_parameter_name) is a type-specific template, needs to be a type.
     ```c
-    std::is_type(template_parameter_initializer) == true
+    std.type_traits.is_type(template_parameter_initializer) == true
     ```
     - If the associated [*template_parameter_name*](#template_parameter_name) is a value-specific template, needs to be of the same type as [*template_parameter_name*](#template_parameter_name).
     ```c
-    typeof(template_parameter_name) == typeof(template_parameter_initializer)
+    template_parameter_name.type() == template_parameter_initializer.type()
     ```
 
 
@@ -108,59 +103,58 @@ Functions are named objects that regroup a series of statements in a callable pa
 ### Examples
 <b><a name="example-1"> Example 1 </a></b>
 ```c
-public function addition(int a, int b) -> int c:
+fn addition(int a, int b) -> int:
     return(a + b);
 ```
 <b><a name="example-2"> Example 2 </a></b>
 ```c
 #overload    // warns if this function is not overloading another function with the same name
-public function addition(int... manyParameters) -> int:
+fn addition(int... manyParameters) -> int:
 {
-    std::println(manyParameters.count);
-    std::println("Starts with: " + manyParameters[0]);
-    std::println("Ends with: " + manyParameters[-1]);
+    std.io.println(manyParameters.count);
+    std.io.println("Starts with: " + manyParameters[0]);
+    std.io.println("Ends with: " + manyParameters[-1]);
 
     int sum = 0;
-    for(int val in manyParameters):
+    loop(int val in manyParameters):
     {
         sum += val;
-    };
-    return(sum);
-};
+    }
+    return sum;
+}
 ```
 <b><a name="example-3"> Example 3 </a></b>
 ```c
 #template<type T, T c = 0>
-#valid_if(memberof<T>(operator+(T)) == true &&
-           std::returns(T.operator+(T)).type == T, "Addition must be able to be performed on specified type " + nameof(T))
-public function addition(T a, T b) -> T:
-    return(a + b + c);
+#valid_if(T.has_member(operator+(T)) == true &&
+          T.operator+(T).return_types()[0] == T, "Addition must be able to be performed on specified type " + T.name())
+fn addition(T a, T b) -> T:
+    return a + b + c;
 ```
 <b><a name="example-4"> Example 4 </a></b>
 ```c
 // a protected function is visible in the same module and all submodules
-protected function division_with_remainder(int numerator, int denominator) -> int, int:
+protected fn division_with_remainder(int numerator, int denominator) -> int, int:
 {
-    // Division by 0 is defined behavior, returns typeof(numerator).max
+    // Division by 0 is defined behavior, returns int.max()
     // Modulo by 0 is defined behavior, returns 0
     int result = numerator / denominator;
     int remainder = numerator % denominator;
 
-    return(result, remainder);
-};
+    return result, remainder;
+}
 ```
 <b><a name="example-5"> Example 5 </a></b>
 ```c
 // discardable attribute allows the return value to be discarded without warnings.
 // unused attribute allows the unusedValue variable to be unused without warnings.
-private function print_int(int valueToPrint, #unused int unusedValue = 0) -> #discardable int l:
+private fn print_int(int valueToPrint, #unused int unusedValue = 0) -> #discardable int l:
 {
-    std::string value = valueToPrint.to_string();
-    std::println(value);
-    return(value.length());
-};
+    io.println(valueToPrint);
+    return valueToPrint.to_string().length();
+}
 
-public function foo():
+public fn foo():
 {
     // Call the `print_int` function will all parameters
     print_int(1, 0);
@@ -169,22 +163,21 @@ public function foo():
     print_int(2);
 
     // Call the `print_int` function by specifying parameter access
-    print_int(valueToPrint: 2);
-};
+    print_int(valueToPrint: 3);
+}
 ```
 <b><a name="example-6"> Example 6 </a></b>
 ```c
 #weak           // The #weak attribute allows this function's behavior to be replaced at compile-time by another function with the same signature.
-public function print_message(): // A function taking no arguments and returning nothing has a signature consisting of a single name and empty parentheses.
-    std::println("Good morning");
-    // A function consisting of a single line, like any code block, can be written without the opening { and the closing };
+public fn print_message(): // A function taking no arguments and returning nothing has a signature consisting of a single name and empty parentheses.
+    io.println("Good morning");
 ```
 <b><a name="example-7"> Example 7 </a></b>
 ```c
 // A function with no access specifier will default to `protected`.
 #template<type IntType>
-#valid_if(std::is_integer(IntType))
-function outer_function(IntType valueA = IntType.max, IntType valueB):
+#valid_if(std.type_traits.is_integer(IntType))
+fn outer_function(IntType valueA = IntType.max(), IntType valueB):
 {
     // Embedded function
     #template<type AnotherIntType>
@@ -192,24 +185,24 @@ function outer_function(IntType valueA = IntType.max, IntType valueB):
     public function inner_function(AnotherIntType valueA = 0, IntType valueB = 0) -> AnotherIntType:
     // inner_function's valueA and valueB shadow outer_function's variables
     {
-        return(valueA + valueB);
-    };
+        return valueA + valueB;
+    }
 
-    // inner_function being public means it is accessible via outer_function<T>::inner_function
+    // inner_function being public means it is accessible via outer_function<T>.inner_function
 
-    IntType myVal1 = inner_function<IntType>(valueB: valueA);            // No need to specify inner function's valueA as it has a default value
+    IntType val1 = inner_function<IntType>(valueB: valueA);            // No need to specify inner function's valueA as it has a default value
 
-    #unused IntType myVal2 = inner_function<IntType>(myVal1, valueB);    // Regular C++-like function call
+    #unused IntType val2 = inner_function<IntType>(val1, valueB);      // Regular C++-like function call
 
-    #unused IntType myVal3 = inner_function<IntType>();                  // Using inner function's default parameters
+    #unused IntType val3 = inner_function<IntType>();                  // Using inner function's default parameters
 
-    #unused IntType myVal4 = inner_function<>();                             // Automatic template parameter deduction (see Note 1)
+    #unused IntType val4 = inner_function<>();                         // Automatic template parameter deduction (see Note 1)
 
-    /* IntType myVal5 = inner_function<>(valueB: myVal1, valueA: myVal2); */ // ERROR: name-specified parameters must be in order.
-};
+    /* IntType val5 = inner_function<>(valueB: val1, valueA: val2); */ // ERROR: name-specified parameters must be in order.
+}
 ```
 
-Note 1 (see [Example 7](#example-7)): Automatic template deduction will try `int` type first, as value `0` is an int literal. If `IntType` is `int`, this will succeed. If `IntType` is not `int`, conversion will have to happen, as the `#valid_if` attribute requires `AnotherIntType` to be the same as `IntType`, and `0` is deduced to be `int`. It will then attempt to convert the `0` `int` into `IntType` to put it into `AnotherIntType`, the same way `long i = 0;` would convert `0` into a `long` before putting it into `i`. As long as `0` can be converted into the destination type `IntType`, automatic template deduction will succeed. 
+Note 1 (see [Example 7](#example-7)): Automatic template deduction will try `int` type first, as value `0` assigned to `valueA` and `valueB` is an `int` literal. If `IntType` is `int`, this will succeed. If `IntType` is not `int`, conversion will have to happen, as the `#valid_if` attribute requires `AnotherIntType` to be the same as `IntType`, and `0` is deduced to be `int`. It will then attempt to convert the `0` `int` into `IntType` to put it into `AnotherIntType`, the same way `long i = 0;` would convert `0` into a `long` before putting it into `i`. As long as `0` can be converted into the destination type `IntType`, automatic template deduction will succeed, which should always be the case as `std.type_traits.is_integer(IntType)` needs to be true for the evaluation of inner_function's automatic template deduction. 
 
 <br>
 
