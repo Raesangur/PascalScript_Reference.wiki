@@ -14,11 +14,11 @@
 <br>
 
 - <a name="switch_epsilon"><b> switch_epsilon: </a></b>
-    - valid if `typeof(switch_epsilon) == typeof(switchee)`
+    - valid if `switch_epsilon.type() == switchee.type()`
     - If unused, the preceding `;` may be skipped.
     - Used only if [*switchee*](#switchee) is a floating-point-resulting expression
         ```c
-        std::is_floating_point(typeof(switchee)) == true
+        std.type_traits<switchee.type()>.is_floating_point() == true
         ```
 
 <br>
@@ -28,11 +28,12 @@
     - valid if [*switch_hash_function*](#switch_hash_function) is a `constexpr` function taking [*switchee*](#switchee) as a single parameter and returning an integer
         ```c
         define shf = switch_hash_function,
-        std::is_function(shf) == true &&
-        std::is_constexpr(shf) == true &&
-        std::parameters(shf).count == 1 &&
-        std::parameters(shf)[0].type == typeof(switchee) &&
-        std::is_integral(std::returns(shf).type) == true
+        std.type_traits<shf.type()>.is_function() &&
+        std.type_traits<shf.type()>.is_constexpr() &&
+        shf.non_opt_parameters().length() == 1 &&
+        shf.parameters()[0].type() == switchee.type() &&
+        shf.parameters()[0].is_optional() == false &&
+        std.type_traits<shf.returns()[0].type>.is_integer() == true
         ```
     
 <br>
@@ -40,7 +41,7 @@
 - <a name="switch_block"><b> switch_block: </a></b>
     > {
     > &nbsp;&nbsp;&nbsp;&nbsp; <sup><sub>(1 ... n)</sub></sup> [*case_statement*](#case_statement) <sup><sub>(or)</sub></sup> [*case_type_statement*](#case_type_statement)
-    > };
+    > }
 
 <br>
 
@@ -53,7 +54,7 @@
     - one of
         - `default`
         - `error`
-        - expression of type `typeof(switchee)`. 
+        - expression of type `switchee.type()`. 
     
 <br>
 
@@ -65,8 +66,8 @@
 - <a name="case_type_value"><b> case_type_value: </a></b>
     - valid if [*switchee*](#switchee) is a pointer or reference of a type that inherits [*case_type_value*](#case_type_value) 
         ```c
-        typeof(switchee) inherits case_type_value == true &&
-        (std::is_pointer(typeof(switchee)) || std::is_reference(typeof(switchee)))
+        std.type_traits<switchee.type()>.inherits(case_type_value) &&
+        (std.type_traits<switchee.type()>.is_pointer() || std.type_traits<switchee.type()>.is_reference())
         ```
 
 <br>
@@ -79,9 +80,7 @@
 <br>
 
 - <a name="case_block"><b> case_block: </a></b>
-    > {
     > &nbsp;&nbsp;&nbsp;&nbsp;<sup><sub>(0 ... n)</sub></sup> statement
-    > };
 </details>
 
 <br>
@@ -92,21 +91,21 @@ switch(uint var = 0):
 {
     case(0):
     {
-        std::println("Value was 0");
+        std.io.println("Value was 0");
         continue;
-    };
+    }
     case(1):
-        std::println("Value below 2");
+        std.io.println("Value below 2");
     
     #likely
     case(2 ... 9):
-        std::println("Range-case value");
+        std.io.println("Range-case value");
     case(default):
-        std::println("Default value");
-};
+        std.io.println("Default value");
+}
 ```
 Output:
-> Value was 0 <br>
+> Value was 0  
 > Value below 2
 
 <br>
@@ -125,18 +124,19 @@ The error case is hit in the following conditions:
 - for an enum:
     - value not in enum range
 - for a hashable
-    - exception thrown during hashing
+    - runtime exceptions thrown during hashing
 
 <br>
 
 ## Ranges
-With integer-based switch cases, allow for ranges of cases to be used with the `...` operator.
+With integer-based and floating-point-based switch cases, allow for ranges of cases to be used with the `...` operator.
 
 <br>
 
 ## Fallthrough
-Cases do not fall through by default. To jump from another case to the next, the `continue` keyword can be used to jump to the next case in order. 
-This continue can be located within a subbranch of the case. 
+Cases do not fall through by default. To jump from another case to the next, the `continue` keyword can be used to jump to the next case in order.  
+This continue can be located within a subbranch of the case.  
+This is unlike most modern programming language that have a default `continue` behavior and require the `break` keyword to be used to stop a case block from cascading into the next. Given the introduction of ranges of cases to `switch` statements, this default behavior was no longer desirable.
 
 <br>
 
@@ -146,60 +146,63 @@ The `#likely` and `#unlikely` attributes allow for smart compiler optimizations,
 <br>
 
 ## Floating-point support
-Switch cases can switch on floating-point numbers. An ε must then be provided as 2nd argument to the `switch` keyword. (Otherwise, `typeof(switchee).epsilon` is used as default value).
+Switch cases can switch on floating-point numbers. An ε must then be provided as 2nd argument to the `switch` keyword. (Otherwise, `switchee.type().epsilon()` is used as default value).
 
 ```c
 float var = 3.141592;
-switch(var)     // ε omited, float.epsilon used.
+switch(var)     // ε omited, float.epsilon() used.
 {
-    case(std::sqrt(2)):
-        std::println("irrational √2");
-    case(std::phi):
-        std::println("irrational golden number");
-    case(std::e):
-        std::println("irrational e");
-    case(std::pi):
-        std::println("irrational π");
+    case(std.math.sqrt(2)):
+        std.io.println("irrational √2");
+    case(std.math.phi):
+        std.io.println("irrational golden number");
+    case(std.math.e):
+        std.io.println("irrational e");
+    case(std.math.pi):
+        std.io.println("irrational π");
     case(default):
-        std::println("Not in supported irrational list");
+        std.io.println("Not in supported irrational list");
     case(error):
-        std::println("Error while parsing number");
+        std.io.println("Error while parsing number");
 };
 ```
-In this example, the default case would be used, since the epsilon value is incredibly small. 
+In this example, the default case would be used, since the default epsilon value is incredibly small. 
 A proper epsilon value could be provided by switching the 2nd line for `switch(var; 0.0001)`. 
 If the switch was executed with such an ε, the proper π case would be selected and executed.
-If the 1st line was `float var = float.NaN;`, `float var = float.infinity;` or `float var = -float.infinity;`, the error case would be selected and executed.
+If the 1st line was `float var = float.NaN();`, `float var = float.infinity();` or `float var = -float.infinity();`, the error case would be selected and executed.
 
 <br>
 
 ## Hashing
 Beside integers, enums and floating-point values, it is also possible to switch on other hashable values, such a strings or arrays.
-A hash function must then be provided as 2nd argument to the `switch` keyword. (Otherwise `std::hash` is used).
+A hash function must then be provided as 2nd argument to the `switch` keyword. (Otherwise `std.algo.hash<switchee.type>` is used if available). If no hash function is available, this results in a compile-time error.
 ```c
-std::string var = "Good morning";
-switch(var /*; std::hash */)    // std::hash used by default
+std.string var = "Good morning";
+switch(var /*; std.algo.hash */)    // std.algo.hash used by default
 {
-    case("Hello World"):                // Conversion from const char* to std::string
-        std::print("Message was Hello World");
-    case(std::wstring("Good morning")): // Conversion from std::wstring to std::string
-        std::print("Message was good morning");
+    case("Hello World"):                // Conversion from const char* to std.string
+        std.io.print("Message was Hello World");
+    case(std.wstring("Good morning")):  // Conversion from std.wstring to std.string then hashing
+        std.io.print("Message was good morning");
     case(1):                            // Conversion from integer 1 to string "1"
-        std::print("Message was 1");    
-    case(null):                         // Uses std::hash(null)
-        std::print("No message");
+        std.io.print("Message was 1");    
+    case(null):                         // Uses std.algo.hash(null)
+        std.io.print("No message");
 
-    /* case(std::file{"dest.txt"}): */  // Compile-time error, impossible to convert a std::file into a std::string at compile-time.
+    /* case(std::file{"dest.txt"}): */  // Compile-time error, impossible to convert a std.io.file into a std.string at compile-time.
     /* case("Good morning"): */         // Compile-time error, identical hash in two cases
-    case(default):                      // Covers the error case
+
+    // If no error case is provided, a runtime exception in the hashing function would be thrown.
+    // The error case catches the exception thrown by the hashing function
+    case(default):
         std::print("No message or error parsing message");
-};
+}
 ```
 
 <br>
 
 ## Runtime type checking
-Besides values, switch statements can also be used to switch between types at runtime, specifically polymorphic instances through pointer or reference types.
+Besides values, `switch` statements can also be used to switch between types at runtime, specifically polymorphic instances through pointer or reference types.
 In the following example, class `Vehicle` is defined and classes `Truck`, `Bicycle` and `Boat` are created to inherit from class `Vehicle`.
 Type checking cases and value checking cases cannot be mixed in the same switch statement. 
 ```c
@@ -209,10 +212,10 @@ switch(myTruck)
     case(instanceof(Bicycle)):
         continue;
     case(instanceof(Truck)):
-        std::println("Land vehicle");
+        std.io.println("Land vehicle");
     case(instanceof(Boat)):
-        std::println("Sea vehicle");
-};
+        std.io.println("Sea vehicle");
+}
 ```
 Output:
 > Land vehicle
