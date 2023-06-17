@@ -63,7 +63,7 @@
         define rle = ranged_loop_expression,
         rle.has_member(begin()) &&
         rle.has_member(end()) &&
-        std.type_trait.is_iterator(rle.begin().types[0])
+        std.type_trait.is_iterator(rle.begin().returns()[0])
         ``` 
 
 </details>
