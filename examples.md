@@ -152,3 +152,44 @@ fn dot_product_zip(const int[]& array1, const int[]& array2) -> int:
     return sum;
 }
 ```
+
+
+## Classes and inheritance
+```c
+include std.except.InvalidInputException;
+include std.string;
+include std.vector;
+
+class User:
+{
+    #default
+    fn constructor(const string& username);
+
+    int id = 0;
+    string username;
+    .set():
+    {
+        if(value == ""):
+            throw InvalidInputException("Username should not be empty.");
+    }
+}
+
+#inherits User
+class SuperUser:
+{
+    #default
+    fn constructor(const string& username);
+
+    fn add_access(const string& newAccess):
+    {
+        access.append(newAccess);
+    }
+
+    fn check_access(const string& accessToCheck) -> bool:
+    {
+        return true if accessToCheck in access else false;
+    }
+
+    private vector<string> access;
+}
+```
