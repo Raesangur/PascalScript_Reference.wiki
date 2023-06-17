@@ -127,7 +127,7 @@ fn addition(int... manyParameters) -> int sum:
 ```c
 #template<type T, T c = 0>
 #valid_if(T.has_member(operator+(T)) == true &&
-          T.operator+(T).return_types()[0] == T, "Addition must be able to be performed on specified type " + T.name())
+          T.operator+(T).returns()[0] == T, "Addition must be able to be performed on specified type " + T.name())
 fn addition(T a, T b) -> T:
     return a + b + c;
 ```
