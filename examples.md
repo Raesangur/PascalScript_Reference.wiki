@@ -3,31 +3,34 @@ This page presents a few simple algorithms in PascalScript as a reference.
 ## Hello World
 ### Basic Hello World
 ```c
-include std::io: println;
+include std.io;
 
-function main():
-    std::println("Hello World");
+fn main():
+{
+    io.println("Hello World");
+}
 ```
 
 ### Hello World with User Input
 ```c
-include std::io: println, readln;
+include std.io;
+include std.string;
 
-function main():
+fn main():
 {
     // Capture user input until a newline is entered
-    string name = readln();
+    const string name = io.readln();
 
     // Append the inputted string to "Hello " and prints the resulting string.
-    std::println("Hello " + name);
-};
+    io.println("Hello " + name);
+}
 ```
 
 ## Reading from a file and writing into another file
 ```c
-include std::io: file;
+include std.io;
 
-function main():
+fn main():
 {
     // Some basic file names
     const string srcFilename  = "source.txt";
@@ -35,164 +38,117 @@ function main():
 
     // Open the source file in read mode and create a destination file.
     // If the destination file already exist, overwrite it.
-    std::file srcFile  = std::file::open_read(srcFilename);
-    std::file destFile = std::file::create(destFilename);
+    io.file srcFile  = io.file.open_read(srcFilename);
+    io.file destFile = io.file.open_write(destFilename);
 
     // Read all content from the file and store it in a string
-    string fileContent = srcFile.read_all();
+    const string fileContent = srcFile.read_all();
 
     // Write all content in the newly created file
     destFile.write(fileContent);
 
     // Both file close automatically in the destructor.
-    // They can alternatively be closed with the `std::file::close` method.
-};
+    // They can alternatively be closed with the `io.file.close` method.
+}
 ```
 
 ## FizzBuzz
 ```c
-include std::io: println;
+include std.io;
 
-function main():
+fn main():
 {
     // For the first 50 digits of FizzBuzz
     for(int i in [1 ... 50]):
     {
         // If the index is both a multiple of 3 and a multiple of 5
-        if(i % 3 == 0 && i % 5 == 0):
-            std::println("FizzBuzz");
+        if(i % 3 == 0 and i % 5 == 0):
+            io.println("FizzBuzz");
         // If the index is a multiple of 3
-        else if(i %% 3 == 0):
-            std::println("Fizz");
+        else if(i % 3 == 0):
+            io.println("Fizz");
         // If the index is a multiple of 5
-        else if(i %% 5 == 0):
-            std::println("Buzz");
+        else if(i % 5 == 0):
+            io.println("Buzz");
         // Otherwise simply print the current index
         else:
-            std::println(i);
-    };
-};
+            io.println(i);
+    }
+}
 ```
 
 ## Fibonacci Sequence
 ```c
-include std::io : println;
+include std.io;
 
-function main():
+fn main():
 {
-    // For the first 25 fibonacci numbers
     const uint target = 25;
-    uint a, b = 1;
+    uint a = 1;
+    uint b = 1;
 
     // Starts at 3 because both inputs are already initialized at 1
     loop(uint n = 3; n <= target; n++):
     {
         // Calculate the sum of the two inputs and store it into a temporary variable
         uint fib = a + b;
-        std::println("Fibonacci(" + n + ") = " + fib);
+        io.println("Fibonacci(" + n + ") = " + fib);
 
         // Swap the inputs for the new outputs
         a = b;
         b = fib;
-    };
-};
-```
-
-## Dot product of two arrays
-### With the standard library
-```c
-import std::math : dot_product;
-
-function main() -> int:
-{
-    // Two same-length input arrays
-     const int[] array1 = [-5, 3, 1];
-     const int[] array2 = [-1, -2, -4];
-
-     return std::dot_product(array1, array2);
-};
-```
-
-### With a regular iterating loop
-```c
-function main() -> int:
-{
-     // Two same-length input arrays
-     const int[] array1 = [-5, 3, 1];
-     const int[] array2 = [-1, -2, -4];
-
-    int sum = 0;
-
-    // Check if the arrays are of the same length
-    if(array1.length != array2.length):
-        return 0;
-
-    // Multiply each of the corresponding elements together
-    for(int i = 0; i < array1.length; i++):
-        sum += array1[i] * array2[i];
-
-    return sum;
+    }
 }
 ```
 
-### With a zipping function
+## Dot product of two arrays
 ```c
-include algorithms: for_each;
+import std.math;
+import std.algo;
 
-function main() -> int:
+fn main():
 {
     // Two same-length input arrays
     const int[] array1 = [-5, 3, 1];
     const int[] array2 = [-1, -2, -4];
 
-    int sum = 0;
+    const int stdDotProduct  = dot_product_std(array1, array2);
+    const int iterDotProduct = dot_product_iterating_loop(array1, array2);
+    const int zipDotProduct  = dot_product_zip(array1, array2);
+}
 
+
+fn dot_product_std(const int[]& array1, const int[]& array2) -> int:
+{
+    return math.dot_product(array1, array2);
+}
+
+fn dot_product_iterating_loop(const int[]& array1, const int[]& array2) -> int:
+{
     // Check if the arrays are of the same length
-    if(array1.length != array2.length):
+    // Overriding assert's exception handler
+    assert(array1.length() == array2.length()):
         return 0;
 
-    // Multiply each of the corresponding elements together using a lambda function
-    std::for_each(array1, array2,
-                  function (int a, int b):
-                      sum += a * b;);
+
+    int sum = 0;
+    // Multiply each of the corresponding elements together
+    for(int i = 0; i < array1.length(); i++):
+        sum += array1[i] * array2[i];
 
     return sum;
+}
 
-    // The lambda function automatically captures `sum` by reference.
-};
-```
-
-## GCD of an array
-```c
-include std::math : gcd;
-
-function main() -> int:
+fn dot_product_zip(const int[]& array1, const int[]& array2) -> int:
 {
-    // Creating the input array
-    const int[] array = [27, 9, 13, 65535];
+    // Check if the arrays are of the same length
+    // Overriding assert's exception handler
+    assert(array1.length() == array2.length()):
+        return 0;
 
-    // The gcd function from the standard library can take a container and will
-    // calculate the greatest common diviser of all the elements in the array.
-    return std::gcd(array);
-};
-```
+    loop(int a in array1, int b in array2):
+        sum += a * b;
 
-## Find the missing element in an array
-```c
-function main() -> int:
-{
-    int[] array = [8, 7, 3, 4, 1, 2, 6, 9];     // 1 is missing
-
-    int x1 = array[0];
-    int x2 = 1;
-
-    for(int i = 1; i < array.length()):
-    {
-        x1 ^= array[i];
-        x2 ^= ++i;
-    };
-    x2 ^= array.length() + 1;
-
-    return(x1 ^ x2);
-};
+    return sum;
+}
 ```
