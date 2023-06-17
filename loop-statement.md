@@ -237,19 +237,24 @@ loop(int index = 0, int i = 0; i < 6; index++, i++):
 }
 ```
 Output:
->   EXAMPLE 1 - Syntax 1
+>  EXAMPLE 1 - Syntax 1  
 >  0246810
->  EXAMPLE 1 - Syntax 2
+
+>  EXAMPLE 1 - Syntax 2  
 >  0246810
 >  
->  EXAMPLE 2 - Syntax 1
+
+>  EXAMPLE 2 - Syntax 1  
 >  55555
->  EXAMPLE 2 - Syntax 2
+
+>  EXAMPLE 2 - Syntax 2  
 >  55555
 >  
->  EXAMPLE 3 - Syntax 1 
+
+>  EXAMPLE 3 - Syntax 1  
 >  02469
->  EXAMPLE 3 - Syntax 2
+
+>  EXAMPLE 3 - Syntax 2  
 >  02469
 
 ## [Attributes](https://github.com/Raesangur/PascalScript_Reference/wiki/attribute)
@@ -275,6 +280,6 @@ The `#parallel` attribute is an optimization hint to run the loop in parallel on
 ```c
 int[10] values;
 #parallel(4)
-loop(int i in [0 ... 10])
+loop(int i in [0 ... 10]):
     values[i] = i * 2;
 ```
