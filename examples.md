@@ -59,7 +59,7 @@ include std.io;
 fn main():
 {
     // For the first 50 digits of FizzBuzz
-    for(int i in [1 ... 50]):
+    loop(int i in [1 ... 50]):
     {
         // If the index is both a multiple of 3 and a multiple of 5
         if(i % 3 == 0 and i % 5 == 0):
