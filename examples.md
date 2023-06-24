@@ -163,12 +163,12 @@ include std.vector;
 class User:
 {
     #default
-    fn constructor(const string& username);
+    fn User(const string& username);
 
     int id = 0;
     string username:
     {
-        set(const string& value) -> const string&:
+        fn set(const string& value) -> const string&:
         {
             if(value == ""):
                 throw InvalidInputException("Username should not be empty.");
@@ -183,7 +183,7 @@ class User:
 class SuperUser:
 {
     #default
-    fn constructor(const string& username);
+    fn SuperUser(const string& username);
 
     fn add_access(const string& newAccess):
     {
