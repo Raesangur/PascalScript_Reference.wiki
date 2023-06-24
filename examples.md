@@ -173,8 +173,10 @@ class User:
             if(value == ""):
                 throw InvalidInputException("Username should not be empty.");
             else:
+            {
                 username = value;
                 return username;
+            }
         }
     }
 }
