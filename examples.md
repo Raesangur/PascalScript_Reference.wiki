@@ -166,11 +166,16 @@ class User:
     fn constructor(const string& username);
 
     int id = 0;
-    string username;
-    .set():
+    string username:
     {
-        if(value == ""):
-            throw InvalidInputException("Username should not be empty.");
+        set(const string& value) -> const string&:
+        {
+            if(value == ""):
+                throw InvalidInputException("Username should not be empty.");
+            else:
+                username = value;
+                return username;
+        }
     }
 }
 
