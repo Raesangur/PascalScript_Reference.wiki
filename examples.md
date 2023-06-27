@@ -3,11 +3,11 @@ This page presents a few simple algorithms in PascalScript as a reference.
 ## Hello World
 ### Basic Hello World
 ```c
-include std.io;
+include std.io.println;
 
 fn main():
 {
-    io.println("Hello World");
+    println("Hello World");
 }
 ```
 
@@ -29,6 +29,7 @@ fn main():
 ## Reading from a file and writing into another file
 ```c
 include std.io;
+include std.string
 
 fn main():
 {
