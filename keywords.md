@@ -22,6 +22,7 @@
         - `#virtual`
         - `#inline`
         - `#interrupt`
+        - `#anonymous`
 - templates
     - `#template`
     - `#valid_if`
